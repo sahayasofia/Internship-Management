@@ -1,18 +1,13 @@
-# ---------- Build Stage ----------
+# Build stage
 FROM maven:3.9.9-eclipse-temurin-17 AS builder
 
 WORKDIR /app
 
-COPY pom.xml .
-COPY .mvn .mvn
-COPY mvnw .
-RUN chmod +x mvnw
+COPY . .
 
-COPY src src
+RUN mvn clean package -DskipTests
 
-RUN ./mvnw clean package -DskipTests
-
-# ---------- Run Stage ----------
+# Runtime stage
 FROM eclipse-temurin:17-jre
 
 WORKDIR /app
