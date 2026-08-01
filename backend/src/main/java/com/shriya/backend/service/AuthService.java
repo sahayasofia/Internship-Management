@@ -79,16 +79,20 @@ studentProfileRepository.save(profile);
 
     public AuthResponse login(LoginRequest request) {
 
-    User user = userRepository.findByEmail(request.getEmail())
-            .orElseThrow(() -> new RuntimeException("Invalid email or password"));
+    System.out.println("Entered email: " + request.getEmail());
 
-    System.out.println("Entered password: " + request.getPassword());
-    System.out.println("Stored hash: " + user.getPassword());
-    System.out.println("Password matches: " +
-            passwordEncoder.matches(request.getPassword(), user.getPassword()));
+    User user = userRepository.findByEmail(request.getEmail()).orElse(null);
+
+    System.out.println("User found? " + (user != null));
+
+    if (user == null) {
+        throw new RuntimeException("User not found");
+    }
+
+    System.out.println("Stored email: " + user.getEmail());
 
     if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-        throw new RuntimeException("Invalid email or password");
+        throw new RuntimeException("Password incorrect");
     }
 
     String token = jwtService.generateToken(user.getEmail());
