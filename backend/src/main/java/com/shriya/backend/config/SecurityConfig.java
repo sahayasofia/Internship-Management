@@ -16,27 +16,28 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http
-                .cors(Customizer.withDefaults())
-                .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/profile/**").permitAll()
-                        .requestMatchers("/api/internships/**").permitAll()
-                        .requestMatchers("/api/applications/**").permitAll()
-                        .requestMatchers("/api/admin/**").permitAll()
-                        .requestMatchers("/api/notifications/**").permitAll()
-                        .requestMatchers("/api/users/**").permitAll()
-                        .requestMatchers("/api/saved/**").permitAll()
-                        .requestMatchers("/api/resume/**").permitAll()
-                        .requestMatchers("/uploads/**").permitAll()
-                        .requestMatchers("/api/test-email").permitAll()
-                        .anyRequest().authenticated()
-                )
-                .httpBasic(httpBasic -> httpBasic.disable());
+    http
+            .csrf(csrf -> csrf.disable())
+            .cors(Customizer.withDefaults())
+            .formLogin(form -> form.disable())
+            .httpBasic(httpBasic -> httpBasic.disable())
+            .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers("/api/profile/**").permitAll()
+                    .requestMatchers("/api/internships/**").permitAll()
+                    .requestMatchers("/api/applications/**").permitAll()
+                    .requestMatchers("/api/admin/**").permitAll()
+                    .requestMatchers("/api/notifications/**").permitAll()
+                    .requestMatchers("/api/users/**").permitAll()
+                    .requestMatchers("/api/saved/**").permitAll()
+                    .requestMatchers("/api/resume/**").permitAll()
+                    .requestMatchers("/uploads/**").permitAll()
+                    .requestMatchers("/api/test-email").permitAll()
+                    .anyRequest().authenticated()
+            );
 
-        return http.build();
-    }
+    return http.build();
+}
 }

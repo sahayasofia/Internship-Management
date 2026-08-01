@@ -22,6 +22,12 @@ public class AuthController {
 
     @PostMapping("/login")
 public AuthResponse login(@RequestBody LoginRequest request) {
+    System.out.println("LOGIN API HIT");
     return authService.login(request);
+}
+
+@GetMapping("/ping")
+public String ping() {
+    return "Auth controller is working";
 }
 }
