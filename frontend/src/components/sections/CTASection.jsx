@@ -5,7 +5,7 @@ function CTASection() {
     const navigate = useNavigate();
 
     return (
-        <section className="py-16 bg-white">
+        <section className="py-12 bg-white">
             <div className="max-w-5xl mx-auto px-6">
                 <div className="bg-slate-900 border border-slate-850 rounded-2xl p-10 md:p-14 text-center text-white relative overflow-hidden shadow-sm">
                     {/* Glow element */}

@@ -431,7 +431,7 @@ const userId = isLoggedIn
                 {/* INTERNSHIP HEADER */}
                 {/* ================================= */}
 
-                <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 shadow-sm">
+                <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
 
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
 
@@ -529,7 +529,7 @@ const userId = isLoggedIn
                                         ? "Internship Saved"
                                         : "Save Internship"
                                 }
-                                className={`inline-flex items-center justify-center p-2 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer ${
+                                className={`inline-flex items-center justify-center p-2.5 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer ${
                                     saved
                                         ? "bg-rose-50 border-rose-200 text-rose-600 cursor-not-allowed"
                                         : "bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
@@ -553,7 +553,7 @@ const userId = isLoggedIn
                             <button
                                 onClick={handleApply}
                                 disabled={applying}
-                                className="btn-primary py-2 px-4 text-xs font-semibold"
+                                className="btn-primary py-2.5 px-5 text-xs font-bold"
                             >
 
                                 <Send size={13} />

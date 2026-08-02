@@ -40,7 +40,7 @@ function RecentApplications({ applications }) {
     }
 
     return (
-        <div className="bg-white border border-zinc-200/80 rounded-xl p-5 shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
+        <div className="bg-white border border-zinc-200/80 rounded-xl p-4 shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
             <div className="flex items-center justify-between mb-4">
                 <h3 className="text-sm font-bold text-zinc-950 uppercase tracking-wider">
                     Recent Applications

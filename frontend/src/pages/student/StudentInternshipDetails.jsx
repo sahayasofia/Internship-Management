@@ -239,7 +239,7 @@ function StudentInternshipDetails() {
                 )}
 
                 {/* Internship Header */}
-                <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 shadow-sm">
+                <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                         <div>
                             <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
@@ -279,7 +279,7 @@ function StudentInternshipDetails() {
                                 onClick={handleSaveToggle}
                                 disabled={saving}
                                 title={saved ? "Unsave Position" : "Save Position"}
-                                className={`inline-flex items-center justify-center p-2 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer ${
+                                className={`inline-flex items-center justify-center p-2.5 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer ${
                                     saved
                                         ? "bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100/50"
                                         : "bg-white border-slate-200 text-slate-650 hover:text-slate-900 hover:bg-slate-50"
@@ -292,7 +292,7 @@ function StudentInternshipDetails() {
                             <button
                                 onClick={handleApply}
                                 disabled={applying || !!application}
-                                className="btn-primary py-2 px-4 text-xs font-semibold"
+                                className="btn-primary py-2.5 px-5 text-xs font-bold"
                             >
                                 <Send size={13} />
                                 <span>

@@ -117,11 +117,11 @@ function ManageApplications() {
                             <table className="min-w-full divide-y divide-slate-200 text-left">
                                 <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-200">
                                     <tr className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                                        <th className="px-6 py-2.5 font-semibold">Student candidate</th>
-                                        <th className="px-6 py-2.5 font-semibold">Internship role</th>
-                                        <th className="px-6 py-2.5 text-center font-semibold">Status Badge</th>
-                                        <th className="px-6 py-2.5 font-semibold">Submitted</th>
-                                        <th className="px-6 py-2.5 text-right font-semibold">Actions Controls</th>
+                                        <th className="px-4 py-2 font-semibold">Student candidate</th>
+                                        <th className="px-4 py-2 font-semibold">Internship role</th>
+                                        <th className="px-4 py-2 text-center font-semibold">Status Badge</th>
+                                        <th className="px-4 py-2 font-semibold">Submitted</th>
+                                        <th className="px-4 py-2 text-right font-semibold">Actions Controls</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 text-sm">
@@ -141,7 +141,7 @@ function ManageApplications() {
                                     ) : (
                                         applications.map((application) => (
                                             <tr key={application.id} className="hover:bg-slate-50/50 transition-colors group">
-                                                <td className="px-6 py-3 font-bold text-slate-900 pr-2">
+                                                <td className="px-4 py-2.5 font-bold text-slate-900 pr-2">
                                                     <div className="flex items-center gap-2">
                                                         <div className="h-7 w-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 text-xs font-bold uppercase shadow-sm">
                                                             {application.student.fullName.substring(0, 2)}
@@ -157,16 +157,16 @@ function ManageApplications() {
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-3 text-slate-650 pr-2">
+                                                <td className="px-4 py-2.5 text-slate-650 pr-2">
                                                     <div className="text-left">
                                                         <p className="font-semibold text-slate-900 leading-tight">{application.internship.title}</p>
                                                         <p className="text-[10px] text-slate-400 mt-0.5">{application.internship.companyName}</p>
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-3 text-center">
+                                                <td className="px-4 py-2.5 text-center">
                                                     <StatusBadge status={application.status} />
                                                 </td>
-                                                <td className="px-6 py-3 text-slate-500 text-xs pr-2">
+                                                <td className="px-4 py-2.5 text-slate-500 text-xs pr-2">
                                                     <div className="flex items-center gap-1.5">
                                                         <Calendar size={13} className="text-slate-400" />
                                                         <span>
@@ -174,7 +174,7 @@ function ManageApplications() {
                                                         </span>
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-3 text-right">
+                                                <td className="px-4 py-2.5 text-right">
                                                     {application.status === "PENDING" || application.status === "SHORTLISTED" ? (
                                                         <div className="flex items-center justify-end gap-1.5">
                                                             {application.status === "PENDING" && (

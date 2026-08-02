@@ -5,7 +5,7 @@ function Hero() {
     const navigate = useNavigate();
 
     return (
-        <section className="bg-slate-50 border-b border-slate-200 py-16 md:py-24">
+        <section className="bg-slate-50 border-b border-slate-200 py-12 md:py-16">
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
                 <div className="space-y-6">
                     {/* Badge */}

@@ -33,7 +33,7 @@ function DashboardLayout({ children }) {
             {/* Main content viewport */}
             <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
                 <TopNavbar onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
-                <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-5">
+                <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-4">
                     {children}
                 </main>
             </div>

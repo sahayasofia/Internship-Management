@@ -56,7 +56,7 @@ function About() {
         <PublicLayout>
             {/* Hero Section */}
             <section className="bg-white border-b border-slate-200">
-                <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+                <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
                     <div className="max-w-3xl">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
                             About the Platform
@@ -94,7 +94,7 @@ function About() {
             </section>
 
             {/* Mission Section */}
-            <section className="max-w-7xl mx-auto px-6 py-14">
+            <section className="max-w-7xl mx-auto px-6 py-12">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                     <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
@@ -158,7 +158,7 @@ function About() {
 
             {/* Features Section */}
             <section className="bg-white border-y border-slate-200">
-                <div className="max-w-7xl mx-auto px-6 py-14">
+                <div className="max-w-7xl mx-auto px-6 py-12">
                     <div className="max-w-2xl">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
                             Platform Capabilities
@@ -202,7 +202,7 @@ function About() {
             </section>
 
             {/* CTA Section */}
-            <section className="max-w-7xl mx-auto px-6 py-14">
+            <section className="max-w-7xl mx-auto px-6 py-12">
                 <div className="bg-blue-600 rounded-2xl px-6 py-10 md:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                     <div>
                         <h2 className="text-xl md:text-2xl font-bold text-white">

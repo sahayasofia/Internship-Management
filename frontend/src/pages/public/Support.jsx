@@ -131,7 +131,7 @@ function Support() {
 
             {/* Hero */}
             <section className="bg-white border-b border-slate-200">
-                <div className="max-w-7xl mx-auto px-6 py-14 md:py-16 text-center">
+                <div className="max-w-7xl mx-auto px-6 py-12 md:py-14 text-center">
 
                     <div className="h-11 w-11 mx-auto rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                         <HelpCircle size={21} />

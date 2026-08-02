@@ -19,7 +19,7 @@ function FeaturedInternships() {
     };
 
     return (
-        <section className="py-16 bg-white border-b border-slate-200">
+        <section className="py-12 bg-white border-b border-slate-200">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center max-w-xl mx-auto">
                     <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">

@@ -8,43 +8,43 @@ function InternshipTable({ internships, onEdit, onDelete }) {
                 <table className="min-w-full divide-y divide-zinc-200 text-left">
                     <thead className="bg-zinc-50">
                         <tr className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                            <th className="px-6 py-3 font-semibold">Position details</th>
-                            <th className="px-6 py-3 font-semibold">Company Name</th>
-                            <th className="px-6 py-3 font-semibold">Office Location</th>
-                            <th className="px-6 py-3 font-semibold">Stipend</th>
-                            <th className="px-6 py-3 text-center font-semibold">Status</th>
-                            <th className="px-6 py-3 text-right font-semibold">Controls</th>
+                            <th className="px-4 py-2.5 font-semibold">Position details</th>
+                            <th className="px-4 py-2.5 font-semibold">Company Name</th>
+                            <th className="px-4 py-2.5 font-semibold">Office Location</th>
+                            <th className="px-4 py-2.5 font-semibold">Stipend</th>
+                            <th className="px-4 py-2.5 text-center font-semibold">Status</th>
+                            <th className="px-4 py-2.5 text-right font-semibold">Controls</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-100 text-sm">
                         {internships.length === 0 ? (
                             <tr>
-                                <td colSpan="6" className="px-6 py-8 text-center text-zinc-400">
+                                <td colSpan="6" className="px-4 py-6 text-center text-zinc-400">
                                     No internship listings found.
                                 </td>
                             </tr>
                         ) : (
                             internships.map((internship) => (
                                 <tr key={internship.id} className="hover:bg-zinc-50/50 transition-colors">
-                                    <td className="px-6 py-4 font-bold text-zinc-950 pr-2">
+                                    <td className="px-4 py-3 font-bold text-zinc-950 pr-2">
                                         {internship.title}
                                     </td>
-                                    <td className="px-6 py-4 text-zinc-600">
+                                    <td className="px-4 py-3 text-zinc-600">
                                         {internship.companyName}
                                     </td>
-                                    <td className="px-6 py-4 text-zinc-500">
+                                    <td className="px-4 py-3 text-zinc-500">
                                         <div className="flex items-center gap-1">
                                             <MapPin size={13} className="text-zinc-450 shrink-0" />
                                             <span>{internship.location} {internship.isRemote ? "(Remote)" : ""}</span>
                                         </div>
                                     </td>
-                                    <td className="px-6 py-4 font-semibold text-zinc-800">
+                                    <td className="px-4 py-3 font-semibold text-zinc-800">
                                         ₹ {internship.stipend ? internship.stipend.toLocaleString() : "0"}
                                     </td>
-                                    <td className="px-6 py-4 text-center">
+                                    <td className="px-4 py-3 text-center">
                                         <StatusBadge status={internship.status} />
                                     </td>
-                                    <td className="px-6 py-4 text-right">
+                                    <td className="px-4 py-3 text-right">
                                         <div className="flex items-center justify-end gap-2">
                                             <button
                                                 onClick={() => onEdit(internship)}

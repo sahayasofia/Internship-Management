@@ -116,31 +116,31 @@ function MyApplications() {
                             <table className="min-w-full divide-y divide-slate-200 text-left">
                                 <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-200">
                                     <tr className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                                        <th className="px-6 py-2.5 font-semibold">Position details</th>
-                                        <th className="px-6 py-2.5 font-semibold">Company Name</th>
-                                        <th className="px-6 py-2.5 text-center font-semibold">Status Badge</th>
-                                        <th className="px-6 py-2.5 font-semibold">Submitted</th>
-                                        <th className="px-6 py-2.5 text-right font-semibold">Details link</th>
+                                        <th className="px-4 py-2 font-semibold">Position details</th>
+                                        <th className="px-4 py-2 font-semibold">Company Name</th>
+                                        <th className="px-4 py-2 text-center font-semibold">Status Badge</th>
+                                        <th className="px-4 py-2 font-semibold">Submitted</th>
+                                        <th className="px-4 py-2 text-right font-semibold">Details link</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 text-sm">
                                     {filteredApps.map((application) => (
                                         <tr key={application.id} className="hover:bg-slate-50/50 transition-colors group">
-                                            <td className="px-6 py-3 font-bold text-slate-900 pr-2">
+                                            <td className="px-4 py-2.5 font-bold text-slate-900 pr-2">
                                                 {application.internship.title}
                                             </td>
-                                            <td className="px-6 py-3 text-slate-600 pr-2">
+                                            <td className="px-4 py-2.5 text-slate-600 pr-2">
                                                 <div className="flex items-center gap-1.5">
                                                     <Building size={13} className="text-slate-400 shrink-0" />
                                                     <span className="truncate">{application.internship.companyName}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-3 text-center">
+                                            <td className="px-4 py-2.5 text-center">
                                                 <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${getStatusStyle(application.status)}`}>
                                                     {application.status}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-3 text-slate-500 text-xs pr-2">
+                                            <td className="px-4 py-2.5 text-slate-500 text-xs pr-2">
                                                 <div className="flex items-center gap-1.5">
                                                     <Calendar size={13} className="text-slate-400" />
                                                     <span>
@@ -148,7 +148,7 @@ function MyApplications() {
                                                     </span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-3 text-right">
+                                            <td className="px-4 py-2.5 text-right">
                                                 <Link
                                                     to={`/dashboard/internships/${application.internship.id}`}
                                                     className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors"

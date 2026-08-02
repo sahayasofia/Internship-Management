@@ -83,17 +83,17 @@ function ManageStudents() {
                             <table className="min-w-full divide-y divide-slate-200 text-left">
                                 <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-200">
                                     <tr className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                                        <th className="px-6 py-2.5 font-semibold">Student candidate</th>
-                                        <th className="px-6 py-2.5 font-semibold">College / University</th>
-                                        <th className="px-6 py-2.5 font-semibold">Degree & Major</th>
-                                        <th className="px-6 py-2.5 text-center font-semibold">Applications</th>
-                                        <th className="px-6 py-2.5 text-right font-semibold">Inspect profile</th>
+                                        <th className="px-4 py-2 font-semibold">Student candidate</th>
+                                        <th className="px-4 py-2 font-semibold">College / University</th>
+                                        <th className="px-4 py-2 font-semibold">Degree & Major</th>
+                                        <th className="px-4 py-2 text-center font-semibold">Applications</th>
+                                        <th className="px-4 py-2 text-right font-semibold">Inspect profile</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 text-sm">
                                     {filteredStudents.map((student) => (
                                         <tr key={student.id} className="hover:bg-slate-50/50 transition-colors group">
-                                            <td className="px-6 py-3 font-bold text-slate-900 pr-2">
+                                            <td className="px-4 py-2.5 font-bold text-slate-900 pr-2">
                                                 <div className="flex items-center gap-2">
                                                     <div className="h-7 w-7 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-semibold uppercase shadow-sm">
                                                         {student.fullName.substring(0, 2)}
@@ -101,22 +101,22 @@ function ManageStudents() {
                                                     <span>{student.fullName}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-3 text-slate-650 pr-2">
+                                            <td className="px-4 py-2.5 text-slate-650 pr-2">
                                                 <div className="flex items-center gap-1.5">
                                                     <GraduationCap size={13} className="text-slate-400 shrink-0" />
                                                     <span className="truncate max-w-[150px]">{student.college || "Not set"}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-3 text-slate-500 pr-2 truncate max-w-[150px]">
+                                            <td className="px-4 py-2.5 text-slate-500 pr-2 truncate max-w-[150px]">
                                                 {student.degree || "Not set"}
                                             </td>
-                                            <td className="px-6 py-3 text-center">
+                                            <td className="px-4 py-2.5 text-center">
                                                 <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 border border-slate-200 text-slate-650">
                                                     <ClipboardList size={11} className="text-slate-400" />
                                                     <span>{student.applicationCount || 0}</span>
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-3 text-right">
+                                            <td className="px-4 py-2.5 text-right">
                                                 <button
                                                     onClick={() => navigate(`/admin/students/${student.id}`)}
                                                     className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors cursor-pointer"
