@@ -11,6 +11,7 @@ import Register from "./pages/auth/Register";
 import Dashboard from "./pages/student/Dashboard";
 import BrowseInternships from "./pages/student/BrowseInternships";
 import InternshipDetails from "./pages/student/InternshipDetails";
+import StudentInternshipDetails from "./pages/student/StudentInternshipDetails";
 import MyApplications from "./pages/student/MyApplications";
 import AdminDashboard from "./pages/admin/Dashboard";
 import ManageInternships from "./pages/admin/ManageInternships";
@@ -90,6 +91,17 @@ createRoot(document.getElementById("root")).render(
         <Route path="/internships" element={<BrowseInternships />} />
 
         <Route path="/internships/:id" element={<InternshipDetails />} />
+
+        <Route
+            path="/dashboard/internships/:id"
+            element={
+                <ProtectedRoute>
+                    <StudentRoute>
+                        <StudentInternshipDetails />
+                    </StudentRoute>
+                </ProtectedRoute>
+            }
+        />
 
         <Route path="/applications" element={<MyApplications />} />
 

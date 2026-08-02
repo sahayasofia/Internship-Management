@@ -137,7 +137,7 @@ function About() {
                             connected and easy to track.
                         </p>
 
-                        <div className="mt-6 grid grid-cols-2 gap-3">
+                        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="border border-slate-700 rounded-xl p-4">
                                 <p className="text-lg font-bold">Search</p>
                                 <p className="text-[11px] text-slate-400 mt-1">

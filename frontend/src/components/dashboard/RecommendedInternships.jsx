@@ -82,7 +82,7 @@ function RecommendedInternships() {
                             </div>
 
                             <button
-                                onClick={() => navigate(`/internships/${job.id}`)}
+                                onClick={() => navigate(`/dashboard/internships/${job.id}`)}
                                 className="btn-secondary w-full mt-3 py-1 px-2.5 text-[10px]"
                             >
                                 <span>Inspect Position</span>

@@ -7,11 +7,17 @@ import {
     Settings,
     LogOut
 } from "lucide-react";
+import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-function AdminSidebar() {
+function AdminSidebar({ isOpen, onClose }) {
     const location = useLocation();
     const navigate = useNavigate();
+
+    // Auto-close sidebar on route change
+    useEffect(() => {
+        if (onClose) onClose();
+    }, [location.pathname]);
 
     const menu = [
     {
@@ -52,7 +58,11 @@ function AdminSidebar() {
     }
 
     return (
-        <aside className="w-60 bg-slate-900 text-slate-400 flex flex-col justify-between border-r border-slate-800 shrink-0 h-screen sticky top-0">
+        <aside className={`
+            fixed inset-y-0 left-0 z-50 w-60 bg-slate-900 text-slate-400 flex flex-col justify-between border-r border-slate-800 shrink-0 h-screen
+            transition-transform duration-300 ease-in-out md:sticky md:top-0 md:transform-none md:z-auto
+            ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+        `}>
             <div>
                 {/* Brand Header */}
                 <div className="px-5 py-5 border-b border-slate-800 flex items-center gap-2">

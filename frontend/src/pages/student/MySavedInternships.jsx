@@ -137,7 +137,7 @@ async function confirmRemoveInternship() {
                                 </div>
 
                                 <button
-                                    onClick={() => navigate(`/internships/${saved.internship.id}`)}
+                                    onClick={() => navigate(`/dashboard/internships/${saved.internship.id}`)}
                                     className="btn-secondary w-full mt-4 py-1.5 px-3 text-xs"
                                 >
                                     <span>View Details</span>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { getStudentApplications } from "../../services/applicationService";
 import { ClipboardList, Calendar, Building, ArrowUpRight } from "lucide-react";
@@ -148,13 +149,13 @@ function MyApplications() {
                                                 </div>
                                             </td>
                                             <td className="px-6 py-3 text-right">
-                                                <a
-                                                    href={`/internships/${application.internship.id}`}
+                                                <Link
+                                                    to={`/dashboard/internships/${application.internship.id}`}
                                                     className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors"
                                                 >
                                                     <span>View Listing</span>
                                                     <ArrowUpRight size={12} />
-                                                </a>
+                                                </Link>
                                             </td>
                                         </tr>
                                     ))}

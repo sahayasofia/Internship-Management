@@ -22,7 +22,7 @@ function PlatformInsights({ analytics }) {
     return (
         <div className="space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">System Insights</h3>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <InsightCard
                     title="Popular Posting"
                     value={analytics.mostAppliedInternship || "N/A"}

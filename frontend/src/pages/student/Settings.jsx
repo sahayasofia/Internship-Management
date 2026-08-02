@@ -126,12 +126,12 @@ function confirmLogout() {
 
                 <div className="flex flex-col md:flex-row gap-4">
                     {/* Navigation sidebar */}
-                    <div className="md:w-56 shrink-0 flex flex-row md:flex-col gap-1 border-b md:border-b-0 md:border-r border-slate-200 pb-3 md:pb-0 md:pr-4">
+                    <div className="md:w-56 shrink-0 flex flex-row overflow-x-auto whitespace-nowrap md:flex-col gap-1 border-b md:border-b-0 md:border-r border-slate-200 pb-3 md:pb-0 md:pr-4">
                         <button
                             onClick={() => setActiveTab("PROFILE")}
-                            className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all w-full
+                            className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all shrink-0 md:w-full
                                 ${activeTab === "PROFILE"
-                                    ? "bg-blue-50/50 text-blue-750 font-bold border-l-2 border-blue-600 rounded-l-none"
+                                    ? "bg-blue-50/50 text-blue-750 font-bold border-b-2 md:border-b-0 md:border-l-2 border-blue-600 rounded-b-none md:rounded-l-none md:rounded-b-lg"
                                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
                                 }`}
                         >
@@ -140,9 +140,9 @@ function confirmLogout() {
                         </button>
                         <button
                             onClick={() => setActiveTab("SECURITY")}
-                            className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all w-full
+                            className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all shrink-0 md:w-full
                                 ${activeTab === "SECURITY"
-                                    ? "bg-blue-50/50 text-blue-750 font-bold border-l-2 border-blue-600 rounded-l-none"
+                                    ? "bg-blue-50/50 text-blue-750 font-bold border-b-2 md:border-b-0 md:border-l-2 border-blue-600 rounded-b-none md:rounded-l-none md:rounded-b-lg"
                                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
                                 }`}
                         >
@@ -151,7 +151,7 @@ function confirmLogout() {
                         </button>
                         <button
                             onClick={() => setActiveTab("HAZARD")}
-                            className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all w-full
+                            className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all shrink-0 md:w-full
                                 ${activeTab === "HAZARD"
                                     ? "bg-red-50 text-red-700 font-bold"
                                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"

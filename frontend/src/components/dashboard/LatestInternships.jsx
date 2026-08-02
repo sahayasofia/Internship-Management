@@ -69,7 +69,7 @@ function LatestInternships() {
                             </div>
 
                             <button
-                                onClick={() => navigate(`/internships/${job.id}`)}
+                                onClick={() => navigate(`/dashboard/internships/${job.id}`)}
                                 className="flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-650 hover:text-slate-900 shadow-sm transition-all cursor-pointer"
                             >
                                 <ArrowRight size={12} />

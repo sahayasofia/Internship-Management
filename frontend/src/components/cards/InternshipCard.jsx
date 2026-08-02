@@ -6,10 +6,12 @@ import { getInternshipMatch } from "../../services/internshipService";
 function InternshipCard({ internship }) {
     const navigate = useNavigate();
     const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+    const isStudent = token && role === "STUDENT";
 
-const userId = token
-    ? Number(localStorage.getItem("userId"))
-    : null;
+    const userId = token
+        ? Number(localStorage.getItem("userId"))
+        : null;
     const [matchScore, setMatchScore] = useState(null);
 
     useEffect(() => {
@@ -95,7 +97,7 @@ const userId = token
 
             {/* View Details button */}
             <button
-                onClick={() => navigate(`/internships/${internship.id}`)}
+                onClick={() => navigate(isStudent ? `/dashboard/internships/${internship.id}` : `/internships/${internship.id}`)}
                 className="btn-secondary w-full mt-4 py-1.5 px-3 text-xs"
             >
                 <span>View Details</span>

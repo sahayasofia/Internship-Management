@@ -97,7 +97,7 @@ function ProfileCompletion() {
             {/* Completed Sections List */}
             <div className="space-y-2">
                 <h3 className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sections Audit</h3>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className={`p-2 rounded-lg border text-xs flex items-center justify-between ${sections.account ? "border-green-100 bg-green-50/20 text-green-700 font-semibold" : "border-slate-100 bg-slate-50/50 text-slate-400"}`}>
                         <span>Account details</span>
                         {sections.account ? <Check size={12} /> : <X size={12} />}

@@ -20,8 +20,4 @@ api.interceptors.request.use(
     (error) => Promise.reject(error)
 );
 
-api.defaults.withCredentials = true;
-api.defaults.xsrfCookieName = "XSRF-TOKEN";
-api.defaults.xsrfHeaderName = "X-XSRF-TOKEN";
-
 export default api;

@@ -1,8 +1,8 @@
-import { Search } from "lucide-react";
+import { Search, Menu } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import NotificationBell from "../dashboard/NotificationBell";
 
-function AdminTopNavbar() {
+function AdminTopNavbar({ onToggleSidebar }) {
     const fullName = localStorage.getItem("fullName") || "Admin Console";
     const location = useLocation();
 
@@ -17,14 +17,25 @@ function AdminTopNavbar() {
     };
 
     return (
-        <header className="bg-white border-b border-slate-200 h-14 px-5 flex items-center justify-between sticky top-0 z-40">
-            {/* Left side: Breadcrumb / Page Title */}
-            <div className="flex items-center gap-1.5 text-xs">
-                <span className="text-slate-400 font-medium">Console</span>
-                <span className="text-slate-350">/</span>
-                <span className="text-slate-900 font-bold tracking-tight">
-                    {getPageTitle()}
-                </span>
+        <header className="bg-white border-b border-slate-200 h-14 px-4 md:px-5 flex items-center justify-between sticky top-0 z-40">
+            {/* Left side: Hamburger menu & Breadcrumb / Page Title */}
+            <div className="flex items-center gap-3">
+                {/* Hamburger menu for mobile */}
+                <button
+                    onClick={onToggleSidebar}
+                    className="p-1.5 -ml-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 md:hidden focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    aria-label="Toggle menu"
+                >
+                    <Menu size={20} />
+                </button>
+
+                <div className="flex items-center gap-1.5 text-xs">
+                    <span className="hidden md:inline text-slate-400 font-medium">Console</span>
+                    <span className="hidden md:inline text-slate-355">/</span>
+                    <span className="text-slate-900 font-bold tracking-tight text-sm md:text-xs">
+                        {getPageTitle()}
+                    </span>
+                </div>
             </div>
 
             {/* Right side: Actions & Profile */}
