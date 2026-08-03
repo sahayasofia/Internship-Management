@@ -101,30 +101,6 @@ function SearchSection() {
                         Search Database
                     </button>
                 </div>
-
-                {/* Trusted Companies Row */}
-                <div className="mt-4 pt-3.5 border-t border-slate-100 text-center">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                        Trusted by verified hiring partners & recruiting teams
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-bold text-slate-400">
-                        <span className="flex items-center gap-1.5 hover:text-slate-600 transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span> TechCorp
-                        </span>
-                        <span className="flex items-center gap-1.5 hover:text-slate-600 transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Nexus Labs
-                        </span>
-                        <span className="flex items-center gap-1.5 hover:text-slate-600 transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> DataVentures
-                        </span>
-                        <span className="flex items-center gap-1.5 hover:text-slate-600 transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> CloudScale
-                        </span>
-                        <span className="flex items-center gap-1.5 hover:text-slate-600 transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span> DesignMatrix
-                        </span>
-                    </div>
-                </div>
             </div>
         </section>
     );

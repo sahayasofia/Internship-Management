@@ -1,9 +1,61 @@
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from "recharts";
 
+const MONTH_ORDER = [
+    "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+    "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"
+];
+
+function getMonthIndex(monthKey) {
+    if (!monthKey) return 99;
+    const str = String(monthKey).toUpperCase().trim();
+
+    // Check numeric string (1-12 or 01-12)
+    const num = parseInt(str, 10);
+    if (!isNaN(num) && num >= 1 && num <= 12) {
+        return num - 1;
+    }
+
+    // Check 3-letter month code
+    const shortName = str.substring(0, 3);
+    const index = MONTH_ORDER.indexOf(shortName);
+    if (index !== -1) return index;
+
+    // Check full month name
+    const fullMonths = [
+        "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+        "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+    ];
+    return fullMonths.indexOf(str);
+}
+
 function MonthlyApplicationsChart({ data }) {
-    const chartData = Object.entries(data).map(([month, value]) => ({
-        month: month.substring(0, 3),
-        applications: value
+    // Build a map of 12 months initialized to 0
+    const countsMap = Array(12).fill(0);
+
+    if (data && typeof data === "object") {
+        if (Array.isArray(data)) {
+            data.forEach(item => {
+                const monthKey = item.month || item.name || item.date;
+                const val = Number(item.applications || item.count || item.value || 0);
+                const idx = getMonthIndex(monthKey);
+                if (idx >= 0 && idx < 12) {
+                    countsMap[idx] = val;
+                }
+            });
+        } else {
+            Object.entries(data).forEach(([monthKey, val]) => {
+                const idx = getMonthIndex(monthKey);
+                if (idx >= 0 && idx < 12) {
+                    countsMap[idx] = Number(val || 0);
+                }
+            });
+        }
+    }
+
+    // Construct chartData strictly ordered JAN -> DEC
+    const chartData = MONTH_ORDER.map((monthCode, idx) => ({
+        month: monthCode,
+        applications: countsMap[idx]
     }));
 
     return (
