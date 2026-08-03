@@ -35,18 +35,18 @@ const features = [
 
 function WhyChooseUs() {
     return (
-        <section className="py-12 bg-white border-b border-slate-200">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="text-center max-w-xl mx-auto mb-10">
+        <section className="py-10 md:py-14 bg-white border-b border-slate-200">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="text-center max-w-xl mx-auto mb-8">
                     <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
                         Why Students Use InternSphere
                     </h2>
-                    <p className="text-sm text-slate-500 mt-2">
+                    <p className="text-xs md:text-sm text-slate-500 mt-2">
                         Equipped with core tools to match, apply, and monitor active internship pipelines.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {features.map((feature, index) => (
                         <FeatureCard
                             key={index}

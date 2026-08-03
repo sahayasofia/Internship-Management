@@ -52,25 +52,25 @@ function LatestInternships() {
                     {internships.slice(0, 4).map((job) => (
                         <div
                             key={job.id}
-                            className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3 group"
+                            className="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-3 group"
                         >
-                            <div className="min-w-0">
+                            <div className="min-w-0 flex-1">
                                 <h3 className="font-bold text-xs text-slate-900 group-hover:text-blue-600 transition-colors truncate">
                                     {job.title}
                                 </h3>
-                                <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-500">
-                                    <span className="font-semibold text-slate-700">{job.companyName}</span>
-                                    <span>•</span>
-                                    <span className="flex items-center gap-0.5">
-                                        <MapPin size={10} className="text-slate-450" />
-                                        <span>{job.location}</span>
+                                <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-500 min-w-0">
+                                    <span className="font-semibold text-slate-700 truncate">{job.companyName}</span>
+                                    <span className="flex-shrink-0">•</span>
+                                    <span className="flex items-center gap-0.5 min-w-0 truncate">
+                                        <MapPin size={10} className="text-slate-450 flex-shrink-0" />
+                                        <span className="truncate">{job.location}</span>
                                     </span>
                                 </div>
                             </div>
 
                             <button
                                 onClick={() => navigate(`/dashboard/internships/${job.id}`)}
-                                className="flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-650 hover:text-slate-900 shadow-sm transition-all cursor-pointer"
+                                className="flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-650 hover:text-slate-900 shadow-sm transition-all cursor-pointer flex-shrink-0"
                             >
                                 <ArrowRight size={12} />
                             </button>

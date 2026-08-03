@@ -91,28 +91,28 @@ function RecentApplications() {
                 </div>
             ) : (
                 <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-slate-200 text-left">
+                    <table className="min-w-full table-fixed divide-y divide-slate-200 text-left">
                         <thead>
                             <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                <th className="pb-2">Position</th>
-                                <th className="pb-2">Company</th>
-                                <th className="pb-2 text-center">Status</th>
-                                <th className="pb-2 text-right">Applied</th>
+                                <th className="pb-2 w-[40%]">Position</th>
+                                <th className="pb-2 w-[25%]">Company</th>
+                                <th className="pb-2 text-center w-[18%]">Status</th>
+                                <th className="pb-2 text-right w-[17%]">Applied</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 text-xs">
                             {applications.slice(0, 3).map((application) => (
                                 <tr key={application.id} className="hover:bg-slate-50/50 transition-colors">
-                                    <td className="py-2.5 font-bold text-slate-900 pr-2">
+                                    <td className="py-2 font-bold text-slate-900 pr-2 truncate">
                                         {application.internship.title}
                                     </td>
-                                    <td className="py-2.5 text-slate-500 pr-2">
+                                    <td className="py-2 text-slate-500 pr-2 truncate">
                                         {application.internship.companyName}
                                     </td>
-                                    <td className="py-2.5 text-center">
+                                    <td className="py-2 text-center">
                                         {getStatusBadge(application.status)}
                                     </td>
-                                    <td className="py-2.5 text-right text-slate-400 font-semibold">
+                                    <td className="py-2 text-right text-slate-400 font-semibold whitespace-nowrap">
                                         {application.appliedAt ? application.appliedAt.substring(0, 10) : "Just now"}
                                     </td>
                                 </tr>
@@ -121,7 +121,7 @@ function RecentApplications() {
                     </table>
 
                     {applications.length > 3 && (
-                        <div className="mt-3.5 pt-3 border-t border-slate-100 text-center">
+                        <div className="mt-2.5 pt-2.5 border-t border-slate-100 text-center">
                             <button
                                 onClick={() => navigate("/applications")}
                                 className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"

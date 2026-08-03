@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AdminLayout from "../../layouts/AdminLayout";
 import ApplicationFilters from "../../components/filters/ApplicationFilters";
 import { getAllApplications, updateApplicationStatus, filterApplications } from "../../services/adminApplicationService";
@@ -42,6 +43,7 @@ function StatusBadge({ status }) {
 }
 
 function ManageApplications() {
+    const navigate = useNavigate();
     const [applications, setApplications] = useState([]);
     const [loading, setLoading] = useState(true);
 

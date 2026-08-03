@@ -4,16 +4,16 @@ import { getSummary } from "../../services/applicationService";
 
 function SummaryCard({ title, value, icon: Icon, colorClass, borderClass }) {
     return (
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
-            <div>
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between h-full transition-all">
+            <div className="flex-1 min-w-0 pr-2">
+                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block truncate">
                     {title}
                 </span>
                 <h2 className="text-2xl font-bold tracking-tight mt-0.5 text-slate-900">
                     {value}
                 </h2>
             </div>
-            <div className={`p-2 rounded-lg border ${borderClass} ${colorClass}`}>
+            <div className={`p-2 rounded-lg border flex-shrink-0 ${borderClass} ${colorClass}`}>
                 <Icon size={16} />
             </div>
         </div>

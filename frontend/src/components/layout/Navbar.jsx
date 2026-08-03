@@ -1,75 +1,59 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 function Navbar() {
+    const location = useLocation();
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+    const navItems = [
+        { label: "Home", path: "/" },
+        { label: "Browse Internships", path: "/internships" },
+        { label: "About Portal", path: "/about" },
+        { label: "Contact Support", path: "/contact" },
+        { label: "Help", path: "/support" }
+    ];
+
     return (
-        <nav className="w-full bg-white border-b border-slate-200 sticky top-0 z-50">
-            <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+        <nav className="w-full bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 transition-all">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
 
                 {/* Brand Logo */}
                 <Link
                     to="/"
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-2.5 group cursor-pointer"
                 >
                     <img
                         src="/logo.png"
                         alt="InternSphere"
-                        className="h-10 w-10"
+                        className="h-9 w-9 object-contain group-hover:scale-105 transition-transform"
                     />
 
-                    <span className="text-sm font-bold tracking-tight text-slate-900">
+                    <span className="text-base font-extrabold tracking-tight text-slate-900">
                         InternSphere
                     </span>
                 </Link>
 
 
-                {/* Navigation Links */}
-                <ul className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-500">
-
-                    <li>
-                        <Link
-                            to="/"
-                            className="hover:text-slate-900 transition-colors"
-                        >
-                            Home
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            to="/internships"
-                            className="hover:text-slate-900 transition-colors"
-                        >
-                            Browse Internships
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            to="/about"
-                            className="hover:text-slate-900 transition-colors"
-                        >
-                            About Portal
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            to="/contact"
-                            className="hover:text-slate-900 transition-colors"
-                        >
-                            Contact Support
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            to="/support"
-                            className="hover:text-slate-900 transition-colors"
-                        >
-                            Help
-                        </Link>
-                    </li>
-
+                {/* Navigation Links - Desktop */}
+                <ul className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+                    {navItems.map((item) => {
+                        const isActive = location.pathname === item.path;
+                        return (
+                            <li key={item.path}>
+                                <Link
+                                    to={item.path}
+                                    className={`transition-colors py-1 px-0.5 border-b-2 ${
+                                        isActive
+                                            ? "text-blue-600 border-blue-600 font-bold"
+                                            : "border-transparent text-slate-600 hover:text-slate-900"
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            </li>
+                        );
+                    })}
                 </ul>
 
 
@@ -90,9 +74,39 @@ function Navbar() {
                         Create Account
                     </Link>
 
+                    {/* Mobile Menu Button */}
+                    <button
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 md:hidden ml-1 cursor-pointer"
+                        aria-label="Toggle menu"
+                    >
+                        {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+                    </button>
+
                 </div>
 
             </div>
+
+            {/* Mobile Navigation Drawer */}
+            {mobileMenuOpen && (
+                <div className="md:hidden border-t border-slate-100 bg-white px-6 py-3 space-y-2 shadow-lg">
+                    {navItems.map((item) => {
+                        const isActive = location.pathname === item.path;
+                        return (
+                            <Link
+                                key={item.path}
+                                to={item.path}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className={`block text-xs font-semibold py-1.5 ${
+                                    isActive ? "text-blue-600 font-bold" : "text-slate-600 hover:text-slate-900"
+                                }`}
+                            >
+                                {item.label}
+                            </Link>
+                        );
+                    })}
+                </div>
+            )}
         </nav>
     );
 }

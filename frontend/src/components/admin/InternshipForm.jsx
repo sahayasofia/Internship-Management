@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, X } from "lucide-react";
+import { Check, X, Plus, Info, Briefcase, FileText, Sparkles, Tag } from "lucide-react";
 
 function InternshipForm({ internship, onSave, onCancel }) {
     const [formData, setFormData] = useState({
@@ -15,6 +15,8 @@ function InternshipForm({ internship, onSave, onCancel }) {
         deadline: "",
         status: "OPEN"
     });
+
+    const [skillInput, setSkillInput] = useState("");
 
     useEffect(() => {
         if (internship) {
@@ -34,12 +36,39 @@ function InternshipForm({ internship, onSave, onCancel }) {
         }
     }, [internship]);
 
+    // Parse comma-separated skills into array
+    const skillsList = formData.skillsRequired
+        ? formData.skillsRequired.split(",").map(s => s.trim()).filter(Boolean)
+        : [];
+
+    function handleSkillAdd() {
+        if (!skillInput.trim()) return;
+        const newSkill = skillInput.trim();
+        if (!skillsList.includes(newSkill)) {
+            const updated = [...skillsList, newSkill].join(", ");
+            setFormData(prev => ({ ...prev, skillsRequired: updated }));
+        }
+        setSkillInput("");
+    }
+
+    function handleSkillRemove(skillToRemove) {
+        const updated = skillsList.filter(s => s !== skillToRemove).join(", ");
+        setFormData(prev => ({ ...prev, skillsRequired: updated }));
+    }
+
+    function handleKeyDownSkill(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            handleSkillAdd();
+        }
+    }
+
     function handleChange(e) {
         const { name, value, type, checked } = e.target;
-        setFormData({
-            ...formData,
+        setFormData(prev => ({
+            ...prev,
             [name]: type === "checkbox" ? checked : value
-        });
+        }));
     }
 
     function handleSubmit(e) {
@@ -48,189 +77,258 @@ function InternshipForm({ internship, onSave, onCancel }) {
     }
 
     return (
-        <div className="bg-white border border-zinc-200/80 rounded-2xl p-6 md:p-8 shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] mb-8">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 border-b border-zinc-100 pb-3 mb-5">
-                {internship ? "Modify Listing Details" : "Create New Posting"}
-            </h3>
+        <div className="bg-white border border-slate-200/90 rounded-xl p-5 md:p-6 shadow-sm mb-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 className="text-sm font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                    <Briefcase size={16} className="text-blue-600" />
+                    <span>{internship ? "Edit Internship Posting" : "Create New Internship Posting"}</span>
+                </h3>
+                <button
+                    type="button"
+                    onClick={onCancel}
+                    className="text-slate-400 hover:text-slate-600 transition-colors p-1"
+                >
+                    <X size={16} />
+                </button>
+            </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Posting Title
-                        </label>
-                        <input
-                            name="title"
-                            required
-                            placeholder="Frontend Engineer Intern"
-                            value={formData.title}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Company Name
-                        </label>
-                        <input
-                            name="companyName"
-                            required
-                            placeholder="Stripe"
-                            value={formData.companyName}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                        />
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Office Location
-                        </label>
-                        <input
-                            name="location"
-                            required
-                            placeholder="Bangalore, IN"
-                            value={formData.location}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Monthly Stipend (INR)
-                        </label>
-                        <input
-                            type="number"
-                            name="stipend"
-                            required
-                            placeholder="45000"
-                            value={formData.stipend}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Duration (Months)
-                        </label>
-                        <input
-                            type="number"
-                            name="durationMonths"
-                            required
-                            placeholder="6"
-                            value={formData.durationMonths}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                        />
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Available Openings
-                        </label>
-                        <input
-                            type="number"
-                            name="openings"
-                            required
-                            placeholder="3"
-                            value={formData.openings}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Application Deadline
-                        </label>
-                        <input
-                            type="date"
-                            name="deadline"
-                            required
-                            value={formData.deadline}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                        />
-                    </div>
-                </div>
-
-                <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                        Skills Required (Comma separated)
-                    </label>
-                    <input
-                        name="skillsRequired"
-                        required
-                        placeholder="React, Javascript, CSS, Tailwind"
-                        value={formData.skillsRequired}
-                        onChange={handleChange}
-                        className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                    />
-                </div>
-
-                <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                        Full Role Description
-                    </label>
-                    <textarea
-                        name="description"
-                        required
-                        placeholder="Detailed role responsibility logs..."
-                        value={formData.description}
-                        onChange={handleChange}
-                        rows="4"
-                        className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-950 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all"
-                    />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
-                            Posting Status
-                        </label>
-                        <select
-                            name="status"
-                            value={formData.status}
-                            onChange={handleChange}
-                            className="block w-full px-3 py-2 border border-zinc-300 rounded-lg text-zinc-650 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 text-sm transition-all cursor-pointer"
-                        >
-                            <option value="OPEN">OPEN</option>
-                            <option value="CLOSED">CLOSED</option>
-                        </select>
+            <form onSubmit={handleSubmit} className="space-y-6">
+                {/* SECTION 1: Basic Information */}
+                <div className="space-y-3">
+                    <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-1.5">
+                        <Info size={13} className="text-slate-500" />
+                        <span>Basic Information</span>
                     </div>
 
-                    <div className="flex items-center pt-6">
-                        <label className="flex items-center gap-2 cursor-pointer select-none text-sm text-zinc-700">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Internship Title <span className="text-rose-500">*</span>
+                            </label>
                             <input
-                                type="checkbox"
-                                name="isRemote"
-                                checked={formData.isRemote}
+                                name="title"
+                                required
+                                placeholder="e.g. Frontend Engineering Intern"
+                                value={formData.title}
                                 onChange={handleChange}
-                                className="h-4 w-4 text-zinc-900 focus:ring-zinc-900 border-zinc-300 rounded"
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
                             />
-                            <span>Remote Working Option</span>
-                        </label>
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Company Name <span className="text-rose-500">*</span>
+                            </label>
+                            <input
+                                name="companyName"
+                                required
+                                placeholder="e.g. Acme Tech Solutions"
+                                value={formData.companyName}
+                                onChange={handleChange}
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Office Location <span className="text-rose-500">*</span>
+                            </label>
+                            <input
+                                name="location"
+                                required
+                                placeholder="e.g. Bangalore, KA"
+                                value={formData.location}
+                                onChange={handleChange}
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
+                            />
+                        </div>
+                        <div className="flex items-center pt-5">
+                            <label className="flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-slate-700">
+                                <input
+                                    type="checkbox"
+                                    name="isRemote"
+                                    checked={formData.isRemote}
+                                    onChange={handleChange}
+                                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 rounded cursor-pointer"
+                                />
+                                <span>Remote Working Available</span>
+                            </label>
+                        </div>
                     </div>
                 </div>
 
-                <div className="pt-5 border-t border-zinc-100 flex justify-end gap-2">
+                {/* SECTION 2: Internship Details */}
+                <div className="space-y-3">
+                    <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-1.5">
+                        <Briefcase size={13} className="text-slate-500" />
+                        <span>Internship Details</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Monthly Stipend (INR) <span className="text-rose-500">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                name="stipend"
+                                required
+                                placeholder="e.g. 25000"
+                                value={formData.stipend}
+                                onChange={handleChange}
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Duration (Months) <span className="text-rose-500">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                name="durationMonths"
+                                required
+                                placeholder="e.g. 6"
+                                value={formData.durationMonths}
+                                onChange={handleChange}
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Openings Count <span className="text-rose-500">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                name="openings"
+                                required
+                                placeholder="e.g. 3"
+                                value={formData.openings}
+                                onChange={handleChange}
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Application Deadline <span className="text-rose-500">*</span>
+                            </label>
+                            <input
+                                type="date"
+                                name="deadline"
+                                required
+                                value={formData.deadline}
+                                onChange={handleChange}
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">
+                                Posting Status
+                            </label>
+                            <select
+                                name="status"
+                                value={formData.status}
+                                onChange={handleChange}
+                                className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all cursor-pointer"
+                            >
+                                <option value="OPEN">OPEN (Active for applicants)</option>
+                                <option value="CLOSED">CLOSED (Archived)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                {/* SECTION 3: Requirements & Skill Chips */}
+                <div className="space-y-3">
+                    <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-1.5">
+                        <Tag size={13} className="text-slate-500" />
+                        <span>Required Skills (Removable Skill Chips)</span>
+                    </div>
+
+                    {/* Skill Chips Container */}
+                    <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2 p-2.5 bg-slate-50 border border-slate-200 rounded-lg min-h-[44px]">
+                            {skillsList.length === 0 ? (
+                                <span className="text-xs text-slate-400 font-normal">No skill chips added yet. Type below and press Enter.</span>
+                            ) : (
+                                skillsList.map((skill, index) => (
+                                    <span
+                                        key={index}
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-white border border-slate-200 text-slate-800 shadow-2xs"
+                                    >
+                                        <span>{skill}</span>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleSkillRemove(skill)}
+                                            className="text-slate-400 hover:text-rose-600 transition-colors p-0.5 rounded cursor-pointer"
+                                            title={`Remove ${skill}`}
+                                        >
+                                            <X size={12} />
+                                        </button>
+                                    </span>
+                                ))
+                            )}
+                        </div>
+
+                        {/* Add Skill Input */}
+                        <div className="flex items-center gap-2">
+                            <input
+                                value={skillInput}
+                                onChange={(e) => setSkillInput(e.target.value)}
+                                onKeyDown={handleKeyDownSkill}
+                                placeholder="Type a skill (e.g. React, Spring Boot) and press Enter"
+                                className="flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                            />
+                            <button
+                                type="button"
+                                onClick={handleSkillAdd}
+                                className="btn-secondary py-1.5 px-3 text-xs inline-flex items-center gap-1 cursor-pointer shrink-0"
+                            >
+                                <Plus size={13} />
+                                <span>Add Skill</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                {/* SECTION 4: Description */}
+                <div className="space-y-3">
+                    <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-1.5">
+                        <FileText size={13} className="text-slate-500" />
+                        <span>Full Role Description</span>
+                    </div>
+
+                    <div>
+                        <textarea
+                            name="description"
+                            required
+                            placeholder="Provide comprehensive details about role expectations, daily responsibilities, and learning outcomes..."
+                            value={formData.description}
+                            onChange={handleChange}
+                            rows="4"
+                            className="block w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 text-xs font-medium transition-all"
+                        />
+                    </div>
+                </div>
+
+                {/* Form Action Controls */}
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="inline-flex items-center gap-1.5 py-2 px-4 border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-700 hover:text-zinc-950 rounded-lg shadow-sm transition-all cursor-pointer"
+                        className="btn-secondary py-2 px-4 text-xs font-semibold cursor-pointer"
                     >
-                        <X size={14} />
                         <span>Cancel</span>
                     </button>
                     <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 py-2 px-4 border border-transparent rounded-lg text-xs font-semibold text-white bg-zinc-950 hover:bg-zinc-800 transition-all shadow-sm cursor-pointer"
+                        className="btn-primary py-2 px-5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                         <Check size={14} />
-                        <span>Save Posting</span>
+                        <span>{internship ? "Update Posting" : "Save Posting"}</span>
                     </button>
                 </div>
             </form>

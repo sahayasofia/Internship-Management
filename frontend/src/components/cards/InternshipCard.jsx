@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { MapPin, IndianRupee, ArrowRight } from "lucide-react";
+import { MapPin, IndianRupee, ArrowRight, Calendar, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getInternshipMatch } from "../../services/internshipService";
 
@@ -15,23 +15,16 @@ function InternshipCard({ internship }) {
     const [matchScore, setMatchScore] = useState(null);
 
     useEffect(() => {
-    if (token && userId && internship.id) {
-
-        getInternshipMatch(
-            internship.id,
-            userId
-        )
-            .then((res) => {
-                setMatchScore(
-                    res.data.matchScore
-                );
-            })
-            .catch(() => {
-                setMatchScore(null);
-            });
-    }
-
-}, [internship.id, userId, token]);
+        if (token && userId && internship.id) {
+            getInternshipMatch(internship.id, userId)
+                .then((res) => {
+                    setMatchScore(res.data.matchScore);
+                })
+                .catch(() => {
+                    setMatchScore(null);
+                });
+        }
+    }, [internship.id, userId, token]);
 
     const getStatusStyle = (status) => {
         if (status === "OPEN" || status === "ACTIVE") {
@@ -41,7 +34,7 @@ function InternshipCard({ internship }) {
     };
 
     return (
-        <div className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 hover:shadow-sm transition-all duration-150 flex flex-col justify-between h-full group">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-350 hover:shadow-md transition-all duration-200 flex flex-col justify-between h-full group">
             <div>
                 {/* Header Badge Row */}
                 <div className="flex items-center justify-between gap-2">
@@ -49,45 +42,57 @@ function InternshipCard({ internship }) {
                         {internship.status || "OPEN"}
                     </span>
                     {matchScore !== null && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-blue-50 border border-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-blue-50 border border-blue-100 text-blue-700 px-2 py-0.5 rounded-full flex-shrink-0">
+                            <Sparkles size={10} />
                             {matchScore}% Match
                         </span>
                     )}
                 </div>
 
-                {/* Job Title & Company */}
-                <h3 className="text-sm font-bold text-slate-900 mt-3 leading-snug">
+                {/* 1. Internship Title */}
+                <h3 className="text-sm font-bold text-slate-900 mt-2.5 leading-snug group-hover:text-blue-600 transition-colors line-clamp-1">
                     {internship.title}
                 </h3>
-                <p className="text-xs font-medium text-slate-500 mt-0.5">
+
+                {/* 2. Company Name */}
+                <p className="text-xs font-semibold text-slate-500 mt-0.5 truncate">
                     {internship.companyName}
                 </p>
 
-                {/* Details Meta */}
-                <div className="mt-3.5 space-y-1.5 text-xs text-slate-650 border-t border-slate-100 pt-3">
-                    <div className="flex items-center gap-1.5">
-                        <MapPin size={13} className="text-slate-400 shrink-0" />
-                        <span className="truncate">{internship.location} {internship.isRemote ? "(Remote)" : ""}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 font-semibold text-slate-700">
+                {/* Details Meta: 3. Stipend, 4. Location, 5. Duration */}
+                <div className="mt-3 space-y-1.5 text-xs border-t border-slate-100 pt-2.5">
+                    {/* 3. Stipend */}
+                    <div className="flex items-center gap-1.5 font-bold text-slate-900">
                         <IndianRupee size={13} className="text-slate-400 shrink-0" />
                         <span>₹ {internship.stipend ? internship.stipend.toLocaleString() : "0"}/month</span>
                     </div>
+
+                    {/* 4. Location */}
+                    <div className="flex items-center gap-1.5 text-slate-600 min-w-0">
+                        <MapPin size={13} className="text-slate-400 shrink-0" />
+                        <span className="truncate">{internship.location} {internship.isRemote ? "(Remote)" : ""}</span>
+                    </div>
+
+                    {/* 5. Duration / Work Mode */}
+                    <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
+                        <Calendar size={13} className="text-slate-400 shrink-0" />
+                        <span className="truncate">{internship.duration || internship.category || "3 Months"}</span>
+                    </div>
                 </div>
 
-                {/* Skills tags */}
+                {/* 6. Skills Chips */}
                 {internship.skillsRequired && (
-                    <div className="mt-3 flex flex-wrap gap-1">
+                    <div className="mt-3 flex flex-wrap gap-1.5">
                         {internship.skillsRequired.split(",").slice(0, 3).map((skill, idx) => (
                             <span
                                 key={idx}
-                                className="text-[10px] font-medium bg-slate-50 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded"
+                                className="inline-flex items-center h-5 text-[10px] font-semibold bg-slate-50 border border-slate-200 text-slate-600 px-2 rounded-md"
                             >
                                 {skill.trim()}
                             </span>
                         ))}
                         {internship.skillsRequired.split(",").length > 3 && (
-                            <span className="text-[10px] font-medium bg-slate-50 border border-slate-200 text-slate-400 px-1.5 py-0.5 rounded">
+                            <span className="inline-flex items-center h-5 text-[10px] font-semibold bg-slate-50 border border-slate-200 text-slate-400 px-2 rounded-md">
                                 +{internship.skillsRequired.split(",").length - 3} more
                             </span>
                         )}
@@ -95,13 +100,13 @@ function InternshipCard({ internship }) {
                 )}
             </div>
 
-            {/* View Details button */}
+            {/* Card Action */}
             <button
                 onClick={() => navigate(isStudent ? `/dashboard/internships/${internship.id}` : `/internships/${internship.id}`)}
-                className="btn-secondary w-full mt-4 py-1.5 px-3 text-xs"
+                className="btn-secondary w-full mt-4 py-1.5 px-3 text-xs justify-center font-semibold h-9 cursor-pointer"
             >
                 <span>View Details</span>
-                <ArrowRight size={13} />
+                <ArrowRight size={13} className="flex-shrink-0" />
             </button>
         </div>
     );

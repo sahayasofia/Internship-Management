@@ -1,6 +1,8 @@
-import { Bell, MailOpen } from "lucide-react";
+import { Bell, MailOpen, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function Notifications() {
+    const navigate = useNavigate();
     const notifications = [
         {
             title: "Welcome to InternSphere",
@@ -9,7 +11,7 @@ function Notifications() {
         },
         {
             title: "Complete your Profile",
-            description: "Provide your education and skills details to find matching roles.",
+            description: "Provide your education history and skills details to find matching roles.",
             time: "Today"
         },
         {
@@ -21,23 +23,31 @@ function Notifications() {
 
     return (
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-            <div className="flex items-center justify-between mb-3.5">
+            <div className="flex items-center justify-between mb-3.5 border-b border-slate-100 pb-2.5">
                 <div>
-                    <h2 className="text-sm font-bold text-slate-900">
-                        Notifications Alert
+                    <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                        <Bell size={15} className="text-blue-600" />
+                        <span>Notifications Alert</span>
                     </h2>
                     <p className="text-[10px] text-slate-500 mt-0.5">
                         Stay updated on application cycles
                     </p>
                 </div>
-                <Bell size={16} className="text-slate-400" />
+                <button
+                    onClick={() => navigate("/notifications")}
+                    className="text-[11px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                >
+                    <span>View All</span>
+                    <ArrowRight size={11} />
+                </button>
             </div>
 
             <div className="space-y-2.5">
                 {notifications.map((item, index) => (
                     <div
                         key={index}
-                        className="flex items-start gap-2.5 p-2.5 border border-slate-100 bg-slate-50/20 rounded-lg hover:bg-slate-50/50 hover:border-slate-200 transition-all duration-150"
+                        onClick={() => navigate("/notifications")}
+                        className="flex items-start gap-2.5 p-2.5 border border-slate-100 bg-slate-50/20 rounded-lg hover:bg-slate-50 hover:border-slate-200 transition-all duration-150 cursor-pointer"
                     >
                         <div className="bg-white p-1 rounded-md border border-slate-150 text-slate-700 shadow-sm shrink-0">
                             <MailOpen size={12} className="text-slate-500" />

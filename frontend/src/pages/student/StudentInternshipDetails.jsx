@@ -208,7 +208,7 @@ function StudentInternshipDetails() {
 
     return (
         <DashboardLayout>
-            <div className="space-y-4">
+            <div className="space-y-5">
                 {/* Back Button */}
                 <div>
                     <button
@@ -222,77 +222,61 @@ function StudentInternshipDetails() {
 
                 {/* Application Status Banner (if already applied) */}
                 {application && (
-                    <div className={`p-4 border rounded-xl flex items-center justify-between text-xs md:text-sm ${getStatusBadgeStyle(application.status)}`}>
-                        <div className="flex items-center gap-2">
+                    <div className={`p-4 border rounded-xl flex items-center justify-between gap-3 text-xs md:text-sm ${getStatusBadgeStyle(application.status)}`}>
+                        <div className="flex items-center gap-2 min-w-0">
                             <span className="h-2 w-2 rounded-full bg-current shrink-0"></span>
-                            <span>
+                            <span className="truncate">
                                 You applied for this position on{" "}
                                 <span className="font-bold">
                                     {application.appliedAt ? application.appliedAt.substring(0, 10) : "Just now"}
                                 </span>
                             </span>
                         </div>
-                        <div className="font-extrabold uppercase tracking-wider text-[10px] bg-white border border-current px-2.5 py-0.5 rounded-full">
+                        <div className="font-extrabold uppercase tracking-wider text-[10px] bg-white border border-current px-2.5 py-0.5 rounded-full shrink-0">
                             Status: {application.status}
                         </div>
                     </div>
                 )}
 
-                {/* Internship Header */}
-                <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                        <div>
+                {/* Internship Header Card */}
+                <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div className="space-y-1.5">
                             <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
                                 {internship.status || "OPEN"}
                             </span>
 
-                            <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight mt-2.5">
+                            <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
                                 {internship.title}
                             </h1>
 
-                            <p className="text-xs font-semibold text-slate-500 mt-0.5">
-                                {internship.companyName}
+                            <p className="text-xs md:text-sm font-semibold text-slate-500 flex items-center gap-1.5">
+                                <Building2 size={14} className="text-slate-400 shrink-0" />
+                                <span>{internship.companyName}</span>
                             </p>
-
-                            <div className="flex flex-wrap items-center gap-4 mt-3 text-[11px] text-slate-500">
-                                <span className="flex items-center gap-1">
-                                    <MapPin size={13} className="text-slate-400" />
-                                    {internship.location} {internship.isRemote ? "(Remote)" : ""}
-                                </span>
-
-                                <span className="flex items-center gap-1 font-semibold text-slate-700">
-                                    <IndianRupee size={13} className="text-slate-400" />
-                                    ₹ {internship.stipend ? internship.stipend.toLocaleString() : "0"} /month
-                                </span>
-
-                                <span className="flex items-center gap-1">
-                                    <Calendar size={13} className="text-slate-400" />
-                                    {internship.durationMonths} Months Term
-                                </span>
-                            </div>
                         </div>
 
                         {/* Action buttons */}
-                        <div className="flex items-center gap-2 self-start md:self-auto">
+                        <div className="flex items-center gap-2.5 self-start md:self-auto shrink-0">
                             {/* Save/Unsave Toggle Button */}
                             <button
                                 onClick={handleSaveToggle}
                                 disabled={saving}
                                 title={saved ? "Unsave Position" : "Save Position"}
-                                className={`inline-flex items-center justify-center p-2.5 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer ${
+                                className={`inline-flex items-center justify-center p-2.5 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer h-10 w-10 ${
                                     saved
                                         ? "bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100/50"
                                         : "bg-white border-slate-200 text-slate-650 hover:text-slate-900 hover:bg-slate-50"
                                 }`}
                             >
-                                <Bookmark size={15} className={saved ? "fill-rose-600 text-rose-600" : ""} />
+                                <Bookmark size={16} className={saved ? "fill-rose-600 text-rose-600" : ""} />
                             </button>
 
                             {/* Apply Button */}
                             <button
                                 onClick={handleApply}
                                 disabled={applying || !!application}
-                                className="btn-primary py-2.5 px-5 text-xs font-bold"
+                                className="btn-primary py-2.5 px-6 text-xs font-bold h-10 shadow-sm justify-center"
                             >
                                 <Send size={13} />
                                 <span>
@@ -303,14 +287,57 @@ function StudentInternshipDetails() {
                     </div>
                 </div>
 
+                {/* Internship Summary Quick Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                            Location & Mode
+                        </span>
+                        <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
+                            <MapPin size={14} className="text-blue-600 shrink-0" />
+                            <span className="truncate">{internship.location} {internship.isRemote ? "(Remote)" : "(On-site)"}</span>
+                        </div>
+                    </div>
+
+                    <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                            Stipend
+                        </span>
+                        <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
+                            <IndianRupee size={14} className="text-emerald-600 shrink-0" />
+                            <span>₹ {internship.stipend ? internship.stipend.toLocaleString() : "0"}/mo</span>
+                        </div>
+                    </div>
+
+                    <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                            Duration
+                        </span>
+                        <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
+                            <Calendar size={14} className="text-indigo-600 shrink-0" />
+                            <span>{internship.durationMonths || 3} Months Term</span>
+                        </div>
+                    </div>
+
+                    <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                            Application Deadline
+                        </span>
+                        <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
+                            <CalendarDays size={14} className="text-amber-600 shrink-0" />
+                            <span className="truncate">{internship.deadline || "Open Until Filled"}</span>
+                        </div>
+                    </div>
+                </div>
+
                 {/* Content Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    {/* Left Column: Description & Skills */}
-                    <div className="lg:col-span-2 space-y-4">
-                        <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 shadow-sm space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    {/* Left Main Column: Description & Skills & Company */}
+                    <div className="lg:col-span-7 space-y-5">
+                        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-5">
                             {/* Role Description */}
                             <div>
-                                <h2 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+                                <h2 className="text-sm font-extrabold text-slate-900 tracking-tight border-b border-slate-100 pb-2.5">
                                     Role Description
                                 </h2>
                                 <div className="mt-3 text-xs text-slate-655 leading-relaxed whitespace-pre-wrap">
@@ -318,21 +345,21 @@ function StudentInternshipDetails() {
                                 </div>
                             </div>
 
-                            {/* Required Skills */}
+                            {/* Required Skills & Qualifications */}
                             <div>
-                                <h2 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+                                <h2 className="text-sm font-extrabold text-slate-900 tracking-tight border-b border-slate-100 pb-2.5">
                                     Qualifications & Required Skills
                                 </h2>
                                 <div className="mt-3">
-                                    <p className="text-[10px] text-slate-500 font-bold uppercase mb-2">
-                                        REQUIRED SKILLS
+                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2">
+                                        REQUIRED SKILLS CHIPS
                                     </p>
-                                    <div className="flex flex-wrap gap-1.5">
+                                    <div className="flex flex-wrap gap-2">
                                         {internship.skillsRequired ? (
                                             internship.skillsRequired.split(",").map((skill, idx) => (
                                                 <span
                                                     key={idx}
-                                                    className="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-600 px-2.5 py-1 rounded"
+                                                    className="inline-flex items-center h-6 text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-700 px-2.5 rounded-md"
                                                 >
                                                     {skill.trim()}
                                                 </span>
@@ -343,41 +370,56 @@ function StudentInternshipDetails() {
                                     </div>
                                 </div>
                             </div>
+
+                            {/* About Company */}
+                            <div>
+                                <h2 className="text-sm font-extrabold text-slate-900 tracking-tight border-b border-slate-100 pb-2.5">
+                                    About {internship.companyName}
+                                </h2>
+                                <div className="mt-3 text-xs text-slate-600 leading-relaxed">
+                                    <p className="font-medium text-slate-700">
+                                        Verified Recruiting Partner
+                                    </p>
+                                    <p className="mt-1 text-slate-500">
+                                        Location: {internship.location} • Work Mode: {internship.isRemote ? "Remote" : "On-site"}
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    {/* Right Column: Compatibility Analysis & Metadata */}
-                    <div className="space-y-4">
+                    {/* Right Column: Compatibility Analysis & Listing Specs */}
+                    <div className="lg:col-span-5 space-y-5">
                         {/* Match Analysis */}
                         {match && (
-                            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3.5">
-                                <div className="flex items-center gap-1.5">
-                                    <Sparkles size={14} className="text-blue-600 animate-pulse" />
-                                    <h2 className="text-sm font-bold text-slate-900">
+                            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+                                <div className="flex items-center gap-2">
+                                    <Sparkles size={16} className="text-blue-600 shrink-0" />
+                                    <h2 className="text-sm font-extrabold text-slate-900 tracking-tight">
                                         Compatibility Analysis
                                     </h2>
                                 </div>
 
                                 <div className="border-t border-slate-100 pt-3">
-                                    <div className="flex justify-between text-[10px] font-bold text-slate-800 mb-1">
+                                    <div className="flex justify-between text-[11px] font-bold text-slate-800 mb-1">
                                         <span>Skills Match Rating</span>
-                                        <span>{match.matchPercentage}%</span>
+                                        <span className="text-blue-600">{match.matchPercentage}%</span>
                                     </div>
 
-                                    <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div className="w-full bg-slate-100 rounded-full h-2">
                                         <div
-                                            className="bg-blue-600 h-1.5 rounded-full transition-all duration-500"
+                                            className="bg-blue-600 h-2 rounded-full transition-all duration-500"
                                             style={{ width: `${match.matchPercentage}%` }}
                                         />
                                     </div>
 
-                                    <p className="text-[10px] text-slate-500 mt-1.5">
-                                        Matched {match.matchedSkillCount} of {match.totalRequiredSkills} required skills.
+                                    <p className="text-[10px] text-slate-500 mt-2 font-medium">
+                                        Matched {match.matchedSkillCount} of {match.totalRequiredSkills} required skills from your profile.
                                     </p>
                                 </div>
 
-                                {/* Matched & Missing Skills tags */}
-                                <div className="space-y-3 pt-1">
+                                {/* Matched & Missing Skills lists */}
+                                <div className="space-y-3 pt-1 border-t border-slate-100">
                                     <div>
                                         <h4 className="text-[10px] font-bold uppercase tracking-wider text-green-600 mb-1.5">
                                             Matched Skills
@@ -389,8 +431,8 @@ function StudentInternshipDetails() {
                                         ) : (
                                             <div className="space-y-1">
                                                 {match.matchedSkills?.map(skill => (
-                                                    <div key={skill} className="flex items-center gap-1.5 text-xs text-slate-705">
-                                                        <CheckCircle2 size={12} className="text-green-500 shrink-0" />
+                                                    <div key={skill} className="flex items-center gap-1.5 text-xs text-slate-700 font-medium">
+                                                        <CheckCircle2 size={13} className="text-green-500 shrink-0" />
                                                         <span>{skill}</span>
                                                     </div>
                                                 ))}
@@ -421,14 +463,14 @@ function StudentInternshipDetails() {
                             </div>
                         )}
 
-                        {/* Listing Metadata Card */}
-                        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
-                            <h3 className="text-xs font-bold text-slate-900 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
-                                <Building2 size={13} className="text-slate-455" />
-                                <span>Listing Metadata</span>
+                        {/* Listing Metadata Specs */}
+                        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3.5">
+                            <h3 className="text-xs font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-1.5">
+                                <Building2 size={14} className="text-slate-400 shrink-0" />
+                                <span>Listing Metadata Specs</span>
                             </h3>
 
-                            <div className="space-y-2 text-[11px] text-slate-600">
+                            <div className="space-y-2.5 text-xs text-slate-600">
                                 <div className="flex justify-between gap-3">
                                     <span className="text-slate-500">Position Status</span>
                                     <span className="font-semibold text-slate-900 uppercase">

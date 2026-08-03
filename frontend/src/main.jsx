@@ -25,6 +25,7 @@ import Settings from "./pages/student/Settings";
 import ManageStudents from "./pages/admin/ManageStudents";
 import StudentDetails from "./pages/admin/StudentDetails";
 import MySavedInternships from "./pages/student/MySavedInternships";
+import NotificationsPage from "./pages/student/NotificationsPage";
 import AdminProfile from "./pages/admin/AdminProfile";
 import AdminSettings from "./pages/admin/AdminSettings";
 import NotFound from "./pages/public/NotFound";
@@ -171,6 +172,17 @@ createRoot(document.getElementById("root")).render(
         <ProtectedRoute>
             <StudentRoute>
                 <MySavedInternships />
+            </StudentRoute>
+        </ProtectedRoute>
+    }
+/>
+
+<Route
+    path="/notifications"
+    element={
+        <ProtectedRoute>
+            <StudentRoute>
+                <NotificationsPage />
             </StudentRoute>
         </ProtectedRoute>
     }

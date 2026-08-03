@@ -18,15 +18,15 @@ function Dashboard() {
                 <SummaryCards />
 
                 {/* Primary Dashboard Content Layout */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-                    {/* Left Column: Recommendations & Applications */}
-                    <div className="lg:col-span-2 space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    {/* Main Column: Recommendations & Applications */}
+                    <div className="lg:col-span-7 space-y-5">
                         <RecommendedInternships />
                         <RecentApplications />
                     </div>
 
-                    {/* Right Column: Profile Completion, Actions, and Latest Openings */}
-                    <div className="space-y-4">
+                    {/* Secondary Column: Profile Completion, Actions, and Latest Openings */}
+                    <div className="lg:col-span-5 space-y-5">
                         <ProfileCompletion />
                         <QuickActions />
                         <LatestInternships />

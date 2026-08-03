@@ -6,7 +6,8 @@ import {
     Bookmark,
     User,
     Settings,
-    LogOut
+    LogOut,
+    Bell
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -39,6 +40,11 @@ function Sidebar({ isOpen, onClose }) {
             title: "Saved Internships",
             icon: Bookmark,
             path: "/saved"
+        },
+        {
+            title: "Notifications",
+            icon: Bell,
+            path: "/notifications"
         },
         {
             title: "My Profile",

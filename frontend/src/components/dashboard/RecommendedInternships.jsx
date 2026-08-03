@@ -50,43 +50,44 @@ function RecommendedInternships() {
                     <p className="text-[10px] text-slate-400 mt-0.5">Complete your profile to get matches.</p>
                 </div>
             ) : (
-                <div className="space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {internships.slice(0, 3).map((job) => (
                         <div
                             key={job.id}
-                            className="group border border-slate-150 rounded-lg p-3 bg-slate-50/30 hover:bg-white hover:border-slate-350 hover:shadow-[0_1px_3px_0_rgba(0,0,0,0.01)] transition-all duration-150"
+                            className="group border border-slate-150 rounded-lg p-3 bg-slate-50/30 hover:bg-white hover:border-slate-350 hover:shadow-[0_1px_3px_0_rgba(0,0,0,0.01)] transition-all duration-150 flex flex-col justify-between"
                         >
-                            <div className="flex justify-between items-start">
-                                <div>
-                                    <h3 className="font-bold text-xs text-slate-900 group-hover:text-blue-600 transition-colors">
+                            <div>
+                                <div className="flex justify-between items-start gap-1">
+                                    <h3 className="font-bold text-xs text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
                                         {job.title}
                                     </h3>
-                                    <p className="text-[10px] text-slate-500 mt-0.5">
-                                        {job.companyName}
-                                    </p>
+                                    <span className="inline-flex items-center gap-0.5 text-[9px] font-bold bg-blue-50 border border-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full flex-shrink-0">
+                                        <Sparkles size={8} />
+                                        {job.matchPercentage || "85"}% Match
+                                    </span>
                                 </div>
-                                <span className="inline-flex items-center gap-0.5 text-[9px] font-bold bg-blue-50 border border-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full">
-                                    <Sparkles size={8} />
-                                    {job.matchPercentage || "85"}% Match
-                                </span>
-                            </div>
+                                <p className="text-[10px] text-slate-500 mt-0.5 truncate">
+                                    {job.companyName}
+                                </p>
 
-                            <div className="flex gap-4 mt-2 text-[10px] text-slate-500">
-                                <span className="flex items-center gap-1">
-                                    <MapPin size={11} className="text-slate-400" />
-                                    {job.location}
-                                </span>
-                                <span className="font-semibold text-slate-700">
-                                    ₹ {job.stipend ? job.stipend.toLocaleString() : "0"}/mo
-                                </span>
+                                <div className="flex flex-wrap items-center gap-2 mt-2.5 text-[10px] text-slate-500">
+                                    <span className="flex items-center gap-0.5">
+                                        <MapPin size={10} className="text-slate-400 flex-shrink-0" />
+                                        <span className="truncate">{job.location}</span>
+                                    </span>
+                                    <span>•</span>
+                                    <span className="font-semibold text-slate-700">
+                                        ₹ {job.stipend ? job.stipend.toLocaleString() : "0"}/mo
+                                    </span>
+                                </div>
                             </div>
 
                             <button
                                 onClick={() => navigate(`/dashboard/internships/${job.id}`)}
-                                className="btn-secondary w-full mt-3 py-1 px-2.5 text-[10px]"
+                                className="btn-secondary w-full mt-3 py-1 px-2 text-[10px] justify-center"
                             >
                                 <span>Inspect Position</span>
-                                <ArrowRight size={11} />
+                                <ArrowRight size={11} className="flex-shrink-0" />
                             </button>
                         </div>
                     ))}

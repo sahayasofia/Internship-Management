@@ -156,6 +156,7 @@ async function confirmDeleteInternship() {
         internships={internships}
         onEdit={editInternship}
         onDelete={removeInternship}
+        onCreate={addInternship}
     />
 )}
             </div>

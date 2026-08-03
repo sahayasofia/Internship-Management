@@ -17,7 +17,7 @@ import {
 
 import InternshipFilters from "../../components/filters/InternshipFilters";
 
-import { Briefcase } from "lucide-react";
+import { Briefcase, SearchX } from "lucide-react";
 
 import toast from "react-hot-toast";
 
@@ -316,56 +316,26 @@ function BrowseInternships() {
 
 
             ) : internships.length === 0 ? (
-
-
-                <div className="py-12 text-center border border-dashed border-slate-200 bg-white rounded-xl shadow-sm">
-
-
-                    <div className="text-slate-300 mb-2.5 flex justify-center">
-
-                        <Briefcase size={36} />
-
+                <div className="py-12 px-6 text-center border border-dashed border-slate-200 bg-white rounded-xl shadow-sm max-w-md mx-auto my-6">
+                    <div className="w-12 h-12 rounded-full bg-slate-50 border border-slate-150 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                        <SearchX size={22} />
                     </div>
-
-
                     <h3 className="text-sm font-bold text-slate-900">
-
-                        No positions found
-
+                        No matching internships found
                     </h3>
-
-
-                    <p className="text-xs text-slate-400 mt-0.5">
-
-                        Try modifying your search or clearing the filters.
-
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        We couldn't find any positions matching your search criteria. Try modifying your keywords, location, or clearing active filters.
                     </p>
-
-
                 </div>
-
-
             ) : (
-
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-
-
-                    {internships.map(
-                        (job) => (
-
-                            <InternshipCard
-                                key={job.id}
-                                internship={job}
-                            />
-
-                        )
-                    )}
-
-
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {internships.map((job) => (
+                        <InternshipCard
+                            key={job.id}
+                            internship={job}
+                        />
+                    ))}
                 </div>
-
-
             )}
 
 
