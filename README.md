@@ -1,32 +1,247 @@
-# InternSphere - Student Internship Portal
+# 🎓 InternSphere
 
-InternSphere is a full-stack Student Internship Portal designed to connect students with internship opportunities and provide administrators with tools to manage internships, applications, and student activity.
+### A Full-Stack Student Internship Portal
 
-The platform allows visitors to browse internship opportunities publicly, while registered students can create profiles, upload resumes, apply for internships, save opportunities, track applications, and receive status updates. Administrators can manage internships, students, applications, notifications, profile settings, and portal configuration.
+InternSphere is a modern full-stack internship management platform that connects students with internship opportunities while providing administrators with powerful tools to manage internships, applications, and student activity.
+
+Built using **React**, **Spring Boot**, and **MySQL**, the platform streamlines the internship application process through a secure, responsive, and role-based system.
 
 ---
 
-## Project Overview
+## 🌐 Live Demo
+
+**Frontend:**  
+[https://student-internship-portal.vercel.app/](https://student-internship-portal.vercel.app/)
+**Backend API:**  
+[https://internsphere-se2d.onrender.com](https://internsphere-se2d.onrender.com)
+
+---
+
+# 📸 Screenshots
+
+## 🏠 Landing Page
+
+![Landing Page](screenshots/landing-page.png)
+
+---
+
+## 👨‍🎓 Student Dashboard
+
+![Student Dashboard](screenshots/student-dashboard.png)
+
+---
+
+## 💼 Browse Internships
+
+![Browse Internships](screenshots/browse-internships.png)
+
+---
+
+## 📄 Internship Details
+
+![Internship Details](screenshots/internship-details.png)
+
+---
+
+## 👤 Student Profile
+
+![Student Profile](screenshots/profile.png)
+
+---
+
+## 🔔 Notifications
+
+![Notifications](screenshots/notification.png)
+
+---
+
+## 👨‍💼 Admin Dashboard
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+---
+
+## 📋 Manage Internships
+
+![Manage Internships](screenshots/manage-internships.png)
+---
+
+# ✨ Project Highlights
+
+- 🔐 JWT Authentication & Role-Based Authorization
+- 🎓 Student & Admin Portals
+- 📄 Resume Upload
+- 💼 Internship Search & Filtering
+- ❤️ Save & Apply for Internships
+- 📋 Application Tracking
+- 🔔 Notification System
+- 📧 Email Notifications
+- 📊 Admin Dashboard
+- 📱 Fully Responsive Design
+- ☁ Production Deployment
+- ⚡ REST API Architecture
+
+---
+
+# 📖 Project Overview
 
 InternSphere simplifies the internship discovery and application process through a centralized platform.
 
-The application provides two main user roles:
+The application provides three user experiences:
 
-### Student
+## 🌍 Public Users
 
-Students can register, log in, manage their profile, upload a resume, browse and search internships, save opportunities, apply for internships, track application status, and receive notifications and email updates.
+Visitors can:
 
-### Admin
+- Browse internships
+- Search internships
+- Filter internships
+- View internship details
+- Learn about the portal
+- Contact support
 
-Administrators can access a dedicated dashboard to manage internships, view registered students, review applications, update application statuses, manage profile information, and configure portal settings.
-
-Public users can browse and search available internships without creating an account, but registration and login are required before applying.
+Registration is required before applying.
 
 ---
 
-## Technology Stack
+## 👨‍🎓 Student Portal
 
-### Frontend
+Students can:
+
+- Register & Login
+- Create and manage their profile
+- Upload resumes
+- Browse internships
+- Search & filter internships
+- View internship details
+- Save internships
+- Apply for internships
+- Prevent duplicate applications
+- Track application status
+- View submitted applications
+- Receive portal notifications
+- Receive email updates
+- Manage profile settings
+- Change password
+
+---
+
+## 👨‍💼 Admin Portal
+
+Administrators can:
+
+- Login securely
+- Access Admin Dashboard
+- View dashboard statistics
+- Create internships
+- Edit internships
+- Delete internships
+- Manage students
+- View student details
+- View uploaded resumes
+- Review internship applications
+- Update application status
+- Generate notifications
+- Send email updates
+- Manage profile
+- Configure portal settings
+
+---
+
+# 🚀 Features
+
+## Public Features
+
+- Responsive Landing Page
+- Internship Browsing
+- Internship Search
+- Internship Filtering
+- Internship Details
+- About Page
+- Contact Support
+- Authentication
+
+---
+
+## Student Features
+
+- Student Registration
+- Secure Login
+- Dashboard
+- Profile Management
+- Resume Upload
+- Browse Internships
+- Save Internships
+- Apply for Internships
+- Duplicate Application Prevention
+- Application Tracking
+- Notifications
+- Email Updates
+- Settings
+- Password Management
+
+---
+
+## Admin Features
+
+- Admin Authentication
+- Dashboard Analytics
+- Internship Management
+- Student Management
+- Resume Viewing
+- Application Management
+- Status Updates
+- Notification Management
+- Email Notifications
+- Portal Configuration
+
+---
+
+# 📊 Application Workflow
+
+Student Registration
+
+↓
+
+Student Login
+
+↓
+
+Complete Profile
+
+↓
+
+Upload Resume
+
+↓
+
+Browse Internships
+
+↓
+
+Save / Apply
+
+↓
+
+Application Submitted
+
+↓
+
+Admin Reviews Application
+
+↓
+
+Status Updated
+
+↓
+
+Student Receives Notification & Email
+
+---
+
+# ⚙ Technology Stack
+
+## Frontend
 
 - React.js
 - Vite
@@ -36,7 +251,9 @@ Public users can browse and search available internships without creating an acc
 - Tailwind CSS
 - Lucide React
 
-### Backend
+---
+
+## Backend
 
 - Java
 - Spring Boot
@@ -46,104 +263,203 @@ Public users can browse and search available internships without creating an acc
 - REST APIs
 - Maven
 - Java Mail Sender
-- Thymeleaf Email Templates
+- Thymeleaf
 
-### Database
+---
+
+## Database
 
 - MySQL
 
-### File Storage
+---
 
-- Cloudinary for resume storage
+## File Storage
 
-### Development Tools
+- Cloudinary
+
+---
+
+## Development Tools
 
 - Git
 - GitHub
 - VS Code
-- MySQL Workbench
 - Postman
+- MySQL Workbench
 
 ---
 
-## Features Implemented
+# 🏗 System Architecture
 
-### Public Features
-
-- Responsive landing page
-- Public internship browsing
-- Internship search
-- Internship filtering
-- About Portal page
-- Contact Support page
-- Login and registration
-
-### Student Features
-
-- Student registration and authentication
-- Student dashboard
-- Profile creation and editing
-- Resume upload
-- Browse internships
-- Search and filter internships
-- View internship details
-- Save and unsave internships
-- Apply for internships
-- Duplicate application prevention
-- View submitted applications
-- Track application status
-- Upcoming internship information
-- Student notifications
-- Email notifications for important application events
-- Profile settings
-- Password change functionality
-
-### Admin Features
-
-- Admin authentication
-- Admin dashboard
-- Dashboard statistics
-- Internship management
-- Add internship
-- Edit internship
-- Delete internship
-- View registered students
-- View student details
-- View student resumes
-- View internship applications
-- Update application status
-- Application status workflow
-- Student notification generation
-- Email updates for application status changes
-- Admin profile management
-- Admin settings
-- Portal settings
+```
+React + Vite
+        │
+        │ REST APIs
+        ▼
+Spring Boot Backend
+        │
+        ▼
+MySQL Database
+        │
+        ▼
+Cloudinary (Resume Storage)
+```
 
 ---
 
-## Application Status Workflow
+# 📁 Project Structure
 
-Applications can move through different stages:
+```
+internship-assessment/
+│
+├── backend/
+│   ├── src/
+│   ├── pom.xml
+│   └── ...
+│
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   ├── vite.config.js
+│   └── ...
+│
+├── internship_portal_db.sql
+│
+└── README.md
+```
+
+---
+
+# ⚙ Installation
+
+## Clone Repository
+
+```bash
+git clone [https://github.com/shriyakushte28-lgtm/student-internship-portal.git](https://github.com/shriyakushte28-lgtm/student-internship-portal.git)
+```
+
+---
+
+## Backend
+
+```bash
+cd backend
+
+mvn clean install
+
+mvn spring-boot:run
+```
+
+---
+
+## Frontend
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+---
+
+# 🔐 Environment Variables
+
+## Frontend
+
+```env
+VITE_API_URL=[https://internsphere-se2d.onrender.com/api](https://internsphere-se2d.onrender.com)
+
+---
+
+## Backend
+
+```env
+SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/internship_portal_db
+SPRING_DATASOURCE_USERNAME=root
+SPRING_DATASOURCE_PASSWORD=Shriya@28
+
+MAIL_USERNAME=shriyakushte28@gmail.com
+MAIL_PASSWORD=sree ahkf suts ntws
+
+CLOUDINARY_CLOUD_NAME=dpbgokblh
+CLOUDINARY_API_KEY=442677188457656
+CLOUDINARY_API_SECRET=_n6zpxwPDArspkZM4aucCpOmC28
+```
+
+---
+
+# 📌 Application Status Workflow
+
+Applications move through the following stages:
 
 - Pending
 - Shortlisted
 - Accepted
 - Rejected
 
-Students receive application updates through the portal notification system and email notifications.
+Students receive updates through:
+
+- Portal Notifications
+- Email Notifications
 
 ---
 
-## Project Structure
+# 📱 Responsive Design
 
-```text
-internship-assessment/
-├── backend/
-│   ├── src/
-│   └── pom.xml
-├── frontend/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.js
-├── internship_portal_db.sql
-└── README.md
+The application is optimized for:
+
+- 📱 Mobile
+- 📲 Tablet
+- 💻 Laptop
+- 🖥 Desktop
+
+---
+
+# 🚀 Deployment
+
+| Service | Platform |
+|----------|----------|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MySQL |
+
+---
+
+# 🔮 Future Enhancements
+
+- Companies Dashboard
+- Company Logo Upload
+- Student Profile Photo
+- Dynamic Education History
+- Project Portfolio Section
+- Certifications
+- Experience Management
+- Employer Portal
+- Advanced Analytics
+- Resume Builder
+- Interview Scheduling
+
+---
+
+# 👩‍💻 Author
+
+**Shriya Kushte**
+
+GitHub:  
+[<YOUR_GITHUB_PROFILE>](https://github.com/shriyakushte28-lgtm)
+
+LinkedIn:  
+https://www.linkedin.com/in/shriya-kushte-211518376
+utm_source=share_via&utm_content=profile&utm_medium=member_android
+
+---
+
+# 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+## ⭐ If you found this project interesting, consider giving it a star!
