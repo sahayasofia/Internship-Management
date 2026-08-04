@@ -12,6 +12,7 @@ Built using **React**, **Spring Boot**, and **MySQL**, the platform streamlines 
 
 **Frontend:**  
 [https://student-internship-portal.vercel.app/](https://student-internship-portal.vercel.app/)
+
 **Backend API:**  
 [https://internsphere-se2d.onrender.com](https://internsphere-se2d.onrender.com)
 
