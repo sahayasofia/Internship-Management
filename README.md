@@ -448,8 +448,8 @@ The application is optimized for:
 
 **Shriya Kushte**
 
-GitHub:  
-[<YOUR_GITHUB_PROFILE>](https://github.com/shriyakushte28-lgtm)
+GitHub:
+[ (https://github.com/shriyakushte28-lgtm)](https://github.com/shriyakushte28-lgtm/student-internship-portal.git)
 
 LinkedIn:  
 https://www.linkedin.com/in/shriya-kushte-211518376
