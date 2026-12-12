@@ -1,466 +1,304 @@
-# 🎓 InternSphere
+# 🎓 InternSphere — Student Internship Management Portal
 
-### A Full-Stack Student Internship Portal
+InternSphere is a full-stack internship management system that connects students with internship opportunities and gives administrators the tools to publish internships, review applications and keep students informed.
 
-InternSphere is a modern full-stack internship management platform that connects students with internship opportunities while providing administrators with powerful tools to manage internships, applications, and student activity.
-
-Built using **React**, **Spring Boot**, and **MySQL**, the platform streamlines the internship application process through a secure, responsive, and role-based system.
+It is built with **React (Vite)** on the frontend, **Spring Boot** on the backend, **MySQL** for data and **Cloudinary** for resume storage.
 
 ---
 
-## 🌐 Live Demo
+## 📸 Screenshots
 
-**Frontend:**  
-[https://student-internship-portal.vercel.app/](https://student-internship-portal.vercel.app/)
+| Landing page | Student dashboard |
+|---|---|
+| ![Landing Page](screenshots/landing-page.png) | ![Student Dashboard](screenshots/student-dashboard.png) |
 
-**Backend API:**  
-[https://internsphere-se2d.onrender.com](https://internsphere-se2d.onrender.com)
+| Browse internships | Internship details |
+|---|---|
+| ![Browse Internships](screenshots/browse-internships.png) | ![Internship Details](screenshots/internship-details.png) |
 
----
+| Student profile | Notifications |
+|---|---|
+| ![Student Profile](screenshots/profile.png) | ![Notifications](screenshots/notification.png) |
 
-# 📸 Screenshots
-
-## 🏠 Landing Page
-
-![Landing Page](screenshots/landing-page.png)
-
----
-
-## 👨‍🎓 Student Dashboard
-
-![Student Dashboard](screenshots/student-dashboard.png)
+| Admin dashboard | Manage internships |
+|---|---|
+| ![Admin Dashboard](screenshots/admin-dashboard.png) | ![Manage Internships](screenshots/manage-internships.png) |
 
 ---
 
-## 💼 Browse Internships
+## ✨ Features
 
-![Browse Internships](screenshots/browse-internships.png)
-
----
-
-## 📄 Internship Details
-
-![Internship Details](screenshots/internship-details.png)
-
----
-
-## 👤 Student Profile
-
-![Student Profile](screenshots/profile.png)
-
----
-
-## 🔔 Notifications
-
-![Notifications](screenshots/notification.png)
-
----
-
-## 👨‍💼 Admin Dashboard
-
-![Admin Dashboard](screenshots/admin-dashboard.png)
-
----
-
-## 📋 Manage Internships
-
-![Manage Internships](screenshots/manage-internships.png)
----
-
-# ✨ Project Highlights
-
-- 🔐 JWT Authentication & Role-Based Authorization
-- 🎓 Student & Admin Portals
-- 📄 Resume Upload
-- 💼 Internship Search & Filtering
-- ❤️ Save & Apply for Internships
-- 📋 Application Tracking
-- 🔔 Notification System
-- 📧 Email Notifications
-- 📊 Admin Dashboard
-- 📱 Fully Responsive Design
-- ☁ Production Deployment
-- ⚡ REST API Architecture
-
----
-
-# 📖 Project Overview
-
-InternSphere simplifies the internship discovery and application process through a centralized platform.
-
-The application provides three user experiences:
-
-## 🌍 Public Users
-
-Visitors can:
-
-- Browse internships
-- Search internships
-- Filter internships
+### Public visitors
+- Browse, search and filter internships (by keyword, location, remote)
 - View internship details
-- Learn about the portal
-- Contact support
+- About, Contact and Support pages
+- Registration is required before applying
 
-Registration is required before applying.
+### Students
+- Register and log in
+- Build a profile: college, degree, graduation year, skills, bio and education history
+- Profile completion tracker
+- Upload a PDF resume (stored on Cloudinary, max 5 MB)
+- Recommended internships and a skill-match score for each internship
+- Save internships for later
+- Apply for internships (duplicate applications are blocked)
+- Track application status: **Pending → Shortlisted → Accepted / Rejected**
+- In-portal notifications and email updates
+- Account settings and password change
 
----
-
-## 👨‍🎓 Student Portal
-
-Students can:
-
-- Register & Login
-- Create and manage their profile
-- Upload resumes
-- Browse internships
-- Search & filter internships
-- View internship details
-- Save internships
-- Apply for internships
-- Prevent duplicate applications
-- Track application status
-- View submitted applications
-- Receive portal notifications
-- Receive email updates
-- Manage profile settings
-- Change password
+### Administrators
+- Separate admin login (`/admin/login`)
+- Dashboard with totals, charts, recent applications, students and internships
+- Create, edit and delete internships
+- View students, their profiles and resumes
+- Review applications and update their status (the student is notified in the portal and by email)
+- Admin profile, password change and portal settings
 
 ---
 
-## 👨‍💼 Admin Portal
+## ⚙ Technology Stack
 
-Administrators can:
-
-- Login securely
-- Access Admin Dashboard
-- View dashboard statistics
-- Create internships
-- Edit internships
-- Delete internships
-- Manage students
-- View student details
-- View uploaded resumes
-- Review internship applications
-- Update application status
-- Generate notifications
-- Send email updates
-- Manage profile
-- Configure portal settings
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite, React Router, Axios, Tailwind CSS, Lucide icons, Recharts, React Hook Form + Yup, React Hot Toast, Outfit font |
+| Backend | Java 17, Spring Boot 3.5, Spring Web, Spring Data JPA (Hibernate), Spring Security, JWT (jjwt), Bean Validation, Java Mail Sender, Thymeleaf (email templates) |
+| Database | MySQL 8 |
+| File storage | Cloudinary |
+| Tools | Maven Wrapper, npm, Git, Postman, MySQL Workbench |
 
 ---
 
-# 🚀 Features
-
-## Public Features
-
-- Responsive Landing Page
-- Internship Browsing
-- Internship Search
-- Internship Filtering
-- Internship Details
-- About Page
-- Contact Support
-- Authentication
-
----
-
-## Student Features
-
-- Student Registration
-- Secure Login
-- Dashboard
-- Profile Management
-- Resume Upload
-- Browse Internships
-- Save Internships
-- Apply for Internships
-- Duplicate Application Prevention
-- Application Tracking
-- Notifications
-- Email Updates
-- Settings
-- Password Management
-
----
-
-## Admin Features
-
-- Admin Authentication
-- Dashboard Analytics
-- Internship Management
-- Student Management
-- Resume Viewing
-- Application Management
-- Status Updates
-- Notification Management
-- Email Notifications
-- Portal Configuration
-
----
-
-# 📊 Application Workflow
-
-Student Registration
-
-↓
-
-Student Login
-
-↓
-
-Complete Profile
-
-↓
-
-Upload Resume
-
-↓
-
-Browse Internships
-
-↓
-
-Save / Apply
-
-↓
-
-Application Submitted
-
-↓
-
-Admin Reviews Application
-
-↓
-
-Status Updated
-
-↓
-
-Student Receives Notification & Email
-
----
-
-# ⚙ Technology Stack
-
-## Frontend
-
-- React.js
-- Vite
-- JavaScript
-- React Router
-- Axios
-- Tailwind CSS
-- Lucide React
-
----
-
-## Backend
-
-- Java
-- Spring Boot
-- Spring Security
-- Spring Data JPA
-- Hibernate
-- REST APIs
-- Maven
-- Java Mail Sender
-- Thymeleaf
-
----
-
-## Database
-
-- MySQL
-
----
-
-## File Storage
-
-- Cloudinary
-
----
-
-## Development Tools
-
-- Git
-- GitHub
-- VS Code
-- Postman
-- MySQL Workbench
-
----
-
-# 🏗 System Architecture
+## 🏗 Architecture
 
 ```
-React + Vite
-        │
-        │ REST APIs
-        ▼
-Spring Boot Backend
-        │
-        ▼
-MySQL Database
-        │
-        ▼
-Cloudinary (Resume Storage)
+ React + Vite (port 5173)
+          │  REST / JSON (Axios)
+          ▼
+ Spring Boot API (port 8081)  ──►  Gmail SMTP (email notifications)
+          │                  ──►  Cloudinary (resume PDFs)
+          ▼
+ MySQL (internship_portal_db)
 ```
 
 ---
 
-# 📁 Project Structure
+## 📁 Project Structure
 
 ```
-internship-assessment/
-│
-├── backend/
+Internship-Management/
+├── backend/                      Spring Boot application
+│   ├── src/main/java/com/shriya/backend/
+│   │   ├── config/               Security, CORS, Cloudinary, admin seeding
+│   │   ├── controller/           REST controllers
+│   │   ├── dto/                  Request / response objects
+│   │   ├── entity/               JPA entities
+│   │   ├── enums/                Role, ApplicationStatus, InternshipStatus
+│   │   ├── repository/           Spring Data repositories
+│   │   ├── security/             JWT service
+│   │   └── service/              Business logic and email
+│   ├── src/main/resources/
+│   │   ├── application.properties
+│   │   └── templates/email/      Thymeleaf email templates
+│   ├── Dockerfile
+│   └── mvnw / mvnw.cmd           Maven Wrapper (no Maven install needed)
+├── frontend/                     React + Vite application
 │   ├── src/
-│   ├── pom.xml
-│   └── ...
-│
-├── frontend/
-│   ├── src/
-│   ├── package.json
-│   ├── vite.config.js
-│   └── ...
-│
-├── internship_portal_db.sql
-│
+│   │   ├── components/           UI, layout, dashboard and admin components
+│   │   ├── layouts/              Public, student and admin layouts
+│   │   ├── pages/                public/, auth/, student/, admin/
+│   │   └── services/             Axios API clients
+│   └── package.json
+├── screenshots/
+├── internship_portal_db.sql      Database schema and sample data
 └── README.md
 ```
 
 ---
 
-# ⚙ Installation
+## 🚀 Running Locally
 
-## Clone Repository
+### Prerequisites
+- **Java 17** or later
+- **Node.js 18** or later and npm
+- **MySQL 8** running locally
+- A **Cloudinary** account (only needed for resume upload)
+- A **Gmail app password** (only needed for email notifications)
+
+### 1. Clone the repository
 
 ```bash
-git clone [https://github.com/shriyakushte28-lgtm/student-internship-portal.git](https://github.com/shriyakushte28-lgtm/student-internship-portal.git)
+git clone https://github.com/sahayasofia/Internship-Management.git
+cd Internship-Management
 ```
 
----
+### 2. Create the database
 
-## Backend
+Import the included dump. It creates `internship_portal_db` with tables and sample data:
 
 ```bash
+mysql -u root -p -e "source internship_portal_db.sql"
+```
+
+You can also open the file in MySQL Workbench and run it there. Hibernate (`ddl-auto=update`) keeps the schema in sync after that.
+
+### 3. Start the backend
+
+The backend reads its settings from environment variables. Set them in the **same terminal** you start it from.
+
+**Windows (Command Prompt):**
+
+```bat
 cd backend
 
-mvn clean install
+set DB_URL=jdbc:mysql://localhost:3306/internship_portal_db
+set DB_USERNAME=root
+set DB_PASSWORD=your-mysql-password
+set MAIL_USERNAME=your-gmail@gmail.com
+set MAIL_PASSWORD=your-gmail-app-password
+set CLOUDINARY_CLOUD_NAME=your-cloud-name
+set CLOUDINARY_API_KEY=your-api-key
+set CLOUDINARY_API_SECRET=your-api-secret
 
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
----
+**Windows (PowerShell):** use `$env:DB_URL = "..."` instead of `set`, then run `.\mvnw.cmd spring-boot:run`.
 
-## Frontend
+**macOS / Linux / Git Bash:** use `export DB_URL="..."`, then run `./mvnw spring-boot:run`.
+
+The API starts on **http://localhost:8081**. You can change the port with the `PORT` variable.
+
+> If you don't need email or resume upload, you can set the `MAIL_*` and `CLOUDINARY_*` variables to placeholder values such as `dummy`. The backend still starts; emails are skipped and resume upload returns an error.
+
+### 4. Start the frontend
+
+Create `frontend/.env.local` (git ignores it) so the frontend talks to your local backend:
+
+```env
+VITE_API_URL=http://localhost:8081/api
+```
+
+Then run:
 
 ```bash
 cd frontend
-
 npm install
-
 npm run dev
 ```
 
+Open **http://localhost:5173**.
+
+> Without `VITE_API_URL`, the frontend falls back to the hosted demo API instead of your local backend.
+
+### 5. Log in
+
+| Role | Where | Credentials |
+|---|---|---|
+| Admin | http://localhost:5173/admin/login | `admin@internsphere.com` / `123` |
+| Student | http://localhost:5173/register | Register a new account |
+
+The admin account is created by `AdminSeeder` and its password is reset every time the backend starts. Change or remove this before any real deployment.
+
 ---
 
-# 🔐 Environment Variables
+## 🔐 Environment Variables
 
-## Frontend
+### Backend
 
-```env
-VITE_API_URL=[https://internsphere-se2d.onrender.com/api](https://internsphere-se2d.onrender.com)
+| Variable | Required | Description |
+|---|---|---|
+| `DB_URL` | Yes | JDBC URL, e.g. `jdbc:mysql://localhost:3306/internship_portal_db` |
+| `DB_USERNAME` | Yes | MySQL user |
+| `DB_PASSWORD` | Yes | MySQL password |
+| `MAIL_USERNAME` | Yes* | Gmail address used to send emails |
+| `MAIL_PASSWORD` | Yes* | Gmail **app password** (not your normal password) |
+| `CLOUDINARY_CLOUD_NAME` | Yes* | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Yes* | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Yes* | Cloudinary API secret (must belong to the same key) |
+| `PORT` | No | Server port (default `8081`) |
+| `SPRING_PROFILES_ACTIVE` | No | Spring profile (default `local`) |
+
+\* Must be set for the backend to start; placeholder values work if you don't use that feature.
+
+### Frontend
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Base URL of the backend API, e.g. `http://localhost:8081/api` |
+
+**Never commit real passwords or API keys.** Keep them in environment variables or in git-ignored files such as `frontend/.env.local`.
 
 ---
 
-## Backend
+## 📡 API Overview
 
-```env
-SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/internship_portal_db
-SPRING_DATASOURCE_USERNAME=root
-SPRING_DATASOURCE_PASSWORD=Shriya@28
+All endpoints are under `/api`.
 
-MAIL_USERNAME=shriyakushte28@gmail.com
-MAIL_PASSWORD=sree ahkf suts ntws
+| Area | Endpoints |
+|---|---|
+| Auth | `POST /auth/register`, `POST /auth/login` |
+| Internships | `GET /internships`, `GET /internships/{id}`, `GET /internships/search`, `GET /internships/location`, `GET /internships/remote`, `GET /internships/latest`, `GET /internships/count`, `GET /internships/recommended/{userId}`, `GET /internships/{internshipId}/match/{userId}`, `POST /internships`, `PUT /internships/{id}`, `DELETE /internships/{id}` |
+| Applications | `POST /applications`, `GET /applications`, `GET /applications/user/{userId}`, `GET /applications/user/{userId}/summary`, `GET /applications/filter`, `PUT /applications/{id}/status` |
+| Student profile | `GET/POST/PUT /profile/{userId}`, `GET /profile/{userId}/completion` |
+| Resume | `POST /resume/upload/{userId}` (multipart, field `file`, PDF only) |
+| Saved internships | `POST /saved`, `GET /saved/user/{userId}`, `GET /saved/check/{userId}/{internshipId}`, `DELETE /saved/{userId}/{internshipId}` |
+| Notifications | `POST /notifications`, `GET /notifications/user/{userId}`, `GET /notifications/count/{userId}`, `PUT /notifications/{id}/read` |
+| Users | `GET/PUT /users/{userId}`, `PUT /users/{userId}/password` |
+| Admin | `GET /admin/dashboard`, `GET /admin/analytics`, `GET /admin/students`, `GET /admin/students/{id}`, `PUT /admin/applications/{id}/status`, `GET/PUT /admin/profile/{id}`, `PUT /admin/change-password/{id}`, `GET/PUT /admin/settings` |
 
-CLOUDINARY_CLOUD_NAME=dpbgokblh
-CLOUDINARY_API_KEY=442677188457656
-CLOUDINARY_API_SECRET=_n6zpxwPDArspkZM4aucCpOmC28
+---
+
+## 📊 Application Workflow
+
+```
+Register → Log in → Complete profile → Upload resume → Browse internships
+   → Save / Apply → Admin reviews → Status updated → Student notified (portal + email)
 ```
 
 ---
 
-# 📌 Application Status Workflow
+## ☁ Deployment
 
-Applications move through the following stages:
+| Part | Platform |
+|---|---|
+| Frontend | Vercel (root folder `frontend`, set `VITE_API_URL`) |
+| Backend | Render or any Docker host, using `backend/Dockerfile` |
+| Database | A managed MySQL service |
+| Files | Cloudinary |
 
-- Pending
-- Shortlisted
-- Accepted
-- Rejected
-
-Students receive updates through:
-
-- Portal Notifications
-- Email Notifications
+When deploying, add your frontend's URL to the allowed origins in `backend/src/main/java/com/shriya/backend/config/CorsConfig.java`.
 
 ---
 
-# 📱 Responsive Design
+## ⚠ Known Limitations
 
-The application is optimized for:
+These need attention before using the system in production:
 
-- 📱 Mobile
-- 📲 Tablet
-- 💻 Laptop
-- 🖥 Desktop
-
----
-
-# 🚀 Deployment
-
-| Service | Platform |
-|----------|----------|
-| Frontend | Vercel |
-| Backend | Render |
-| Database | MySQL |
+- **API authorization is not enforced.** `SecurityConfig` permits every `/api/**` route and the JWT returned at login is not validated on requests. Admin endpoints and other users' data are reachable without logging in.
+- **User IDs come from the URL**, not from the logged-in user's token.
+- **Hard-coded admin passwords**: `AdminSeeder` and `AdminPasswordReset` reset admin passwords on every startup.
+- **Hard-coded JWT secret** in `JwtService`; it should come from an environment variable.
 
 ---
 
-# 🔮 Future Enhancements
+## 🔮 Future Enhancements
 
-- Companies Dashboard
-- Company Logo Upload
-- Student Profile Photo
-- Dynamic Education History
-- Project Portfolio Section
-- Certifications
-- Experience Management
-- Employer Portal
-- Advanced Analytics
-- Resume Builder
-- Interview Scheduling
+- JWT filter and role-based access control
+- Employer / company portal and company logo upload
+- Student profile photo stored on the server
+- Projects, certifications and experience sections
+- Interview scheduling
+- Resume builder
+- Advanced analytics
 
 ---
 
-# 👩‍💻 Author
+## 👩‍💻 Credits
 
-**Shriya Kushte**
-
-GitHub:
-[ (https://github.com/shriyakushte28-lgtm)](https://github.com/shriyakushte28-lgtm/student-internship-portal.git)
-
-LinkedIn:  
-https://www.linkedin.com/in/shriya-kushte-211518376
-utm_source=share_via&utm_content=profile&utm_medium=member_android
+Originally created by **Shriya Kushte** ([GitHub](https://github.com/shriyakushte28-lgtm)), with later fixes and improvements in this repository.
 
 ---
 
-# 📄 License
+## 📄 License
 
-This project is licensed under the **MIT License**.
-
----
-
-## ⭐ If you found this project interesting, consider giving it a star!
+This project is released under the **MIT License**.
