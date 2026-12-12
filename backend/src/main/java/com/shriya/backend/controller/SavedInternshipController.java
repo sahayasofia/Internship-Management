@@ -1,5 +1,7 @@
 package com.shriya.backend.controller;
 
+import com.shriya.backend.security.CurrentUser;
+
 import com.shriya.backend.dto.SavedInternshipRequest;
 import com.shriya.backend.entity.SavedInternship;
 import com.shriya.backend.service.SavedInternshipService;
@@ -18,6 +20,9 @@ public class SavedInternshipController {
     @PostMapping
     public SavedInternship saveInternship(
             @RequestBody SavedInternshipRequest request) {
+
+        // A student can only save internships for their own account
+        request.setUserId(CurrentUser.resolveUserId(request.getUserId()));
 
         return savedInternshipService.saveInternship(request);
 

@@ -1,5 +1,7 @@
 package com.shriya.backend.controller;
 
+import com.shriya.backend.security.CurrentUser;
+
 import com.shriya.backend.dto.ApplicationRequest;
 import com.shriya.backend.dto.ApplicationSummaryResponse;
 import com.shriya.backend.entity.Application;
@@ -32,6 +34,9 @@ public ResponseEntity<String> handleResponseStatusException(ResponseStatusExcept
 
     @PostMapping
     public Application apply(@RequestBody ApplicationRequest request) {
+
+        // A student can only apply for their own account
+        request.setUserId(CurrentUser.resolveUserId(request.getUserId()));
 
         return applicationService.apply(request);
 
