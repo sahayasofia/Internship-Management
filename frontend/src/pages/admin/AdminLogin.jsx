@@ -46,7 +46,11 @@ function AdminLogin() {
             navigate("/admin/dashboard");
         } catch (error) {
             console.error(error);
-            setErrorMsg("Invalid administrator credentials.");
+            setErrorMsg(
+                error.response
+                    ? "Invalid administrator credentials."
+                    : "Cannot reach the server. Please check that the backend is running."
+            );
         } finally {
             setLoading(false);
         }

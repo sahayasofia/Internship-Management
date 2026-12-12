@@ -32,21 +32,27 @@ function Login() {
 
         try {
             const response = await api.post("/auth/login", formData);
+
+            // Check the role before storing anything, so an admin login here
+            // does not leave an admin session behind.
+            if (response.data.role !== "STUDENT") {
+                setErrorMsg("Access denied. Please use the Admin Login page.");
+                return;
+            }
+
             localStorage.setItem("token", response.data.token);
             localStorage.setItem("userId", response.data.id);
             localStorage.setItem("fullName", response.data.fullName);
             localStorage.setItem("role", response.data.role);
 
-            if (response.data.role !== "STUDENT") {
-                setErrorMsg("Access denied. Please use the Admin Login page.");
-                setLoading(false);
-                return;
-            }
-
             navigate("/dashboard");
         } catch (error) {
             console.error(error);
-            setErrorMsg("Invalid email or password. Please try again.");
+            setErrorMsg(
+                error.response
+                    ? "Invalid email or password. Please try again."
+                    : "Cannot reach the server. Please check that the backend is running."
+            );
         } finally {
             setLoading(false);
         }

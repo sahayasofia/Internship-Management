@@ -158,6 +158,21 @@ function Profile() {
         setFormData({ ...formData, [name]: value });
     }
 
+    // The edit form renders at the top of the column, so when it is opened from a
+    // section further down (e.g. "Edit Skills") scroll it into view and focus the field.
+    function openEditor(fieldName) {
+        setEditMode(true);
+        setTimeout(() => {
+            document
+                .getElementById("profile-edit-form")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (fieldName) {
+                document.querySelector(`#profile-edit-form [name="${fieldName}"]`)
+                    ?.focus({ preventScroll: true });
+            }
+        }, 0);
+    }
+
     async function handleSubmit(e) {
         e.preventDefault();
         try {
@@ -194,6 +209,17 @@ function Profile() {
             return;
         }
 
+        if (!resumeFile.name.toLowerCase().endsWith(".pdf")) {
+            toast.error("Only PDF resumes are allowed.");
+            return;
+        }
+
+        // Matches spring.servlet.multipart.max-file-size on the backend
+        if (resumeFile.size > 5 * 1024 * 1024) {
+            toast.error("Resume must be smaller than 5 MB.");
+            return;
+        }
+
         try {
             setUploading(true);
             const response = await uploadResume(userId, resumeFile);
@@ -202,7 +228,10 @@ function Profile() {
             await loadProfileData();
         } catch (error) {
             console.error("Failed to upload resume file", error);
-            toast.error("Resume upload failed.");
+            toast.error(
+                error.response?.data?.message ||
+                (error.response ? "Resume upload failed." : "Cannot reach the server.")
+            );
         } finally {
             setUploading(false);
         }
@@ -486,7 +515,7 @@ function Profile() {
                     <div className="lg:col-span-8 space-y-5">
                         {editMode ? (
                             /* Edit Mode Form Card */
-                            <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+                            <form id="profile-edit-form" onSubmit={handleSubmit} className="scroll-mt-24 bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
                                     Modify Core Profile Details
                                 </h3>
@@ -633,7 +662,8 @@ function Profile() {
                                     <span>Skills & Competencies</span>
                                 </h3>
                                 <button
-                                    onClick={() => setEditMode(true)}
+                                    type="button"
+                                    onClick={() => openEditor("skills")}
                                     className="text-[10px] font-bold text-blue-600 hover:text-blue-800 cursor-pointer"
                                 >
                                     Edit Skills
