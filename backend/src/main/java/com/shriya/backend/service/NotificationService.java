@@ -1,5 +1,10 @@
 package com.shriya.backend.service;
 
+import com.shriya.backend.security.AuthUser;
+import com.shriya.backend.security.CurrentUser;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 import com.shriya.backend.dto.NotificationRequest;
 import com.shriya.backend.entity.Notification;
 import com.shriya.backend.entity.StudentProfile;
@@ -39,23 +44,22 @@ public class NotificationService {
 
     public List<Notification> getUserNotifications(Long userId) {
 
-    StudentProfile student = studentProfileRepository
+    // Users without a student profile (e.g. admins) simply have no notifications
+    return studentProfileRepository
             .findByUserId(userId)
-            .orElseThrow(() -> new RuntimeException("Student profile not found"));
-
-    return notificationRepository
-            .findByStudentIdOrderByCreatedAtDesc(student.getId());
+            .map(student -> notificationRepository
+                    .findByStudentIdOrderByCreatedAtDesc(student.getId()))
+            .orElse(List.of());
 
 }
 
     public long unreadCount(Long userId) {
 
-    StudentProfile student = studentProfileRepository
+    return studentProfileRepository
             .findByUserId(userId)
-            .orElseThrow(() -> new RuntimeException("Student profile not found"));
-
-    return notificationRepository
-            .countByStudentIdAndIsReadFalse(student.getId());
+            .map(student -> notificationRepository
+                    .countByStudentIdAndIsReadFalse(student.getId()))
+            .orElse(0L);
 
 }
 
@@ -64,6 +68,17 @@ public void markAsRead(Long notificationId) {
     Notification notification = notificationRepository
             .findById(notificationId)
             .orElseThrow(() -> new RuntimeException("Notification not found"));
+
+    // Students may only mark their own notifications as read
+    AuthUser current = CurrentUser.get();
+    if (current != null && !current.isAdmin()) {
+        StudentProfile owner = notification.getStudent();
+        if (owner == null || owner.getUser() == null
+                || !current.id().equals(owner.getUser().getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "You can only update your own notifications");
+        }
+    }
 
     notification.setRead(true);
 

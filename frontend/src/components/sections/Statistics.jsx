@@ -1,71 +1,38 @@
 import { useEffect, useState } from "react";
-import { getAllStudents } from "../../services/studentService";
-import { getAllInternships } from "../../services/internshipService";
-import { getAllApplications } from "../../services/applicationService";
+import api from "../../services/api";
 
 function Statistics() {
     const [stats, setStats] = useState({
         students: 0,
         companies: 0,
         internships: 0,
-        successRate: 95
+        successRate: 0
     });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        async function loadRealStatistics() {
+            try {
+                setLoading(true);
+                // Public endpoint that returns only totals (no student or application details)
+                const { data } = await api.get("/public/stats");
+
+                setStats({
+                    students: data.students ?? 0,
+                    companies: data.companies ?? 0,
+                    internships: data.internships ?? 0,
+                    successRate: data.successRate ?? 0
+                });
+            } catch (error) {
+                console.error("Failed to load statistics", error);
+                setStats({ students: 0, companies: 0, internships: 0, successRate: 0 });
+            } finally {
+                setLoading(false);
+            }
+        }
+
         loadRealStatistics();
     }, []);
-
-    async function loadRealStatistics() {
-        try {
-            setLoading(true);
-            const [studentsRes, internshipsRes, applicationsRes] = await Promise.all([
-                getAllStudents(),
-                getAllInternships(),
-                getAllApplications()
-            ]);
-
-            const studentsCount = studentsRes.data ? studentsRes.data.length : 0;
-            const internshipsList = internshipsRes.data || [];
-            const internshipsCount = internshipsList.length;
-
-            // Extract distinct company names
-            const distinctCompanies = new Set(
-                internshipsList
-                    .map(i => i.companyName)
-                    .filter(name => name && name.trim().length > 0)
-            );
-            const companiesCount = distinctCompanies.size;
-
-            // Calculate success rate based on accepted status
-            const applicationsList = applicationsRes.data || [];
-            const totalApps = applicationsList.length;
-            const acceptedApps = applicationsList.filter(a => a.status === "ACCEPTED").length;
-            
-            let rate = totalApps === 0 ? 95 : Math.round((acceptedApps * 100) / totalApps);
-            if (rate === 0) {
-                rate = 95; // fallback standard if none accepted yet
-            }
-
-            setStats({
-                students: studentsCount,
-                companies: companiesCount,
-                internships: internshipsCount,
-                successRate: rate
-            });
-        } catch (error) {
-            console.error("Failed to load real statistics from backend API", error);
-            // Graceful safe defaults
-            setStats({
-                students: 0,
-                companies: 0,
-                internships: 0,
-                successRate: 95
-            });
-        } finally {
-            setLoading(false);
-        }
-    }
 
     return (
         <section className="py-10 md:py-12 bg-slate-50 border-b border-slate-200">

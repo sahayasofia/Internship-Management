@@ -188,16 +188,16 @@ npm run dev
 
 Open **http://localhost:5173**.
 
-> Without `VITE_API_URL`, the frontend falls back to the hosted demo API instead of your local backend.
+> Without `VITE_API_URL`, the frontend uses `http://localhost:8081/api`.
 
 ### 5. Log in
 
 | Role | Where | Credentials |
 |---|---|---|
-| Admin | http://localhost:5173/admin/login | `admin@internsphere.com` / `123` |
+| Admin | http://localhost:5173/admin/login | `ADMIN_EMAIL` / `ADMIN_PASSWORD` (see below) |
 | Student | http://localhost:5173/register | Register a new account |
 
-The admin account is created by `AdminSeeder` and its password is reset every time the backend starts. Change or remove this before any real deployment.
+On an empty database, `AdminSeeder` creates the admin account from `ADMIN_EMAIL` (default `admin@internsphere.com`) and `ADMIN_PASSWORD`. If `ADMIN_PASSWORD` is not set, a random password is printed once in the backend log. An existing admin is never changed, so a password changed in the admin profile stays changed.
 
 ---
 
@@ -215,6 +215,11 @@ The admin account is created by `AdminSeeder` and its password is reset every ti
 | `CLOUDINARY_CLOUD_NAME` | Yes* | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | Yes* | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Yes* | Cloudinary API secret (must belong to the same key) |
+| `JWT_SECRET` | Cloud | Token signing secret, at least 32 characters (a local-only default is built in) |
+| `CORS_ALLOWED_ORIGINS` | Cloud | Allowed frontend origins, comma-separated (default `http://localhost:5173,https://*.vercel.app`) |
+| `ADMIN_EMAIL` | No | First admin account (default `admin@internsphere.com`) |
+| `ADMIN_PASSWORD` | Cloud | Password for that admin; random and logged once if empty |
+| `MAIL_HOST` / `MAIL_PORT` | No | SMTP server (default `smtp.gmail.com` / `587`) |
 | `PORT` | No | Server port (default `8081`) |
 | `SPRING_PROFILES_ACTIVE` | No | Spring profile (default `local`) |
 
@@ -236,6 +241,7 @@ All endpoints are under `/api`.
 
 | Area | Endpoints |
 |---|---|
+| Public | `GET /health`, `GET /public/stats` |
 | Auth | `POST /auth/register`, `POST /auth/login` |
 | Internships | `GET /internships`, `GET /internships/{id}`, `GET /internships/search`, `GET /internships/location`, `GET /internships/remote`, `GET /internships/latest`, `GET /internships/count`, `GET /internships/recommended/{userId}`, `GET /internships/{internshipId}/match/{userId}`, `POST /internships`, `PUT /internships/{id}`, `DELETE /internships/{id}` |
 | Applications | `POST /applications`, `GET /applications`, `GET /applications/user/{userId}`, `GET /applications/user/{userId}/summary`, `GET /applications/filter`, `PUT /applications/{id}/status` |
@@ -259,31 +265,31 @@ Register → Log in → Complete profile → Upload resume → Browse internship
 
 ## ☁ Deployment
 
-| Part | Platform |
-|---|---|
-| Frontend | Vercel (root folder `frontend`, set `VITE_API_URL`) |
-| Backend | Render or any Docker host, using `backend/Dockerfile` |
-| Database | A managed MySQL service |
-| Files | Cloudinary |
+The system is ready to run in the cloud: **Vercel** (frontend), **Render** (backend, Docker), a managed **MySQL** database and **Cloudinary**.
+Deployment files: [`render.yaml`](render.yaml), [`backend/Dockerfile`](backend/Dockerfile), [`frontend/vercel.json`](frontend/vercel.json) and [`database/cloud-import.sql`](database/cloud-import.sql).
 
-When deploying, add your frontend's URL to the allowed origins in `backend/src/main/java/com/shriya/backend/config/CorsConfig.java`.
+👉 Follow the step-by-step guide in **[DEPLOYMENT.md](DEPLOYMENT.md)**.
+
+---
+
+## 🔐 Security
+
+- Login returns a **JWT** that is checked on every API request (Spring Security filter, stateless sessions).
+- **Role-based access:** admin APIs require the `ADMIN` role; browsing internships is public.
+- **Data ownership:** students can only read and change their own data (`{userId}` in a URL must match the logged-in user).
+- Secrets (database, JWT, SMTP, Cloudinary, admin password) come only from environment variables.
 
 ---
 
 ## ⚠ Known Limitations
 
-These need attention before using the system in production:
-
-- **API authorization is not enforced.** `SecurityConfig` permits every `/api/**` route and the JWT returned at login is not validated on requests. Admin endpoints and other users' data are reachable without logging in.
-- **User IDs come from the URL**, not from the logged-in user's token.
-- **Hard-coded admin passwords**: `AdminSeeder` and `AdminPasswordReset` reset admin passwords on every startup.
-- **Hard-coded JWT secret** in `JwtService`; it should come from an environment variable.
+- The JWT is stored in `localStorage`; an HttpOnly cookie would be more resistant to XSS.
+- No automated tests yet.
 
 ---
 
 ## 🔮 Future Enhancements
 
-- JWT filter and role-based access control
 - Employer / company portal and company logo upload
 - Student profile photo stored on the server
 - Projects, certifications and experience sections
