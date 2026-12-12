@@ -66,7 +66,7 @@ function StudentDetails() {
                                     <h2 className="text-base font-bold text-slate-900 leading-tight">
                                         {student.fullName}
                                     </h2>
-                                    <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+                                    <p className="text-2xs text-slate-500 font-bold uppercase tracking-wider mt-0.5">
                                         {student.degree || "Candidate Profile"}
                                     </p>
                                 </div>
@@ -74,15 +74,15 @@ function StudentDetails() {
 
                             {/* Biography */}
                             <div>
-                                <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Biography</h4>
-                                <p className="text-xs text-slate-650 leading-relaxed whitespace-pre-wrap">
+                                <h4 className="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Biography</h4>
+                                <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
                                     {student.bio || "No biography provided by candidate."}
                                 </p>
                             </div>
 
                             {/* Education Details */}
                             <div className="border-t border-slate-100 pt-3.5 space-y-2">
-                                <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Academic Qualifications</h4>
+                                <h4 className="text-2xs font-bold uppercase tracking-wider text-slate-400">Academic Qualifications</h4>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
                                     <div className="flex items-center gap-2">
                                         <GraduationCap size={14} className="text-slate-400" />
@@ -97,13 +97,13 @@ function StudentDetails() {
 
                             {/* Skills Tags */}
                             <div className="border-t border-slate-100 pt-3.5 space-y-2">
-                                <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Skills Profile</h4>
+                                <h4 className="text-2xs font-bold uppercase tracking-wider text-slate-400">Skills Profile</h4>
                                 <div className="flex flex-wrap gap-1.5">
                                     {student.skills ? (
                                         student.skills.split(",").map((skill, index) => (
                                             <span
                                                 key={index}
-                                                className="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-650 px-2 py-0.5 rounded"
+                                                className="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-600 px-2 py-0.5 rounded"
                                             >
                                                 {skill.trim()}
                                             </span>
@@ -122,7 +122,7 @@ function StudentDetails() {
                         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3.5">
                             <div className="flex items-center gap-2">
                                 <FileText size={15} className="text-slate-700" />
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">Candidate Document</h3>
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900">Candidate Document</h3>
                             </div>
 
                             <div className="border-t border-slate-100 pt-3">
@@ -152,13 +152,13 @@ function StudentDetails() {
                         {/* Summary details */}
                         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
                             <h3 className="text-xs font-bold text-slate-900 border-b border-slate-100 pb-1.5">Profile Meta</h3>
-                            <div className="space-y-2 text-[11px] text-slate-600">
+                            <div className="space-y-2 text-xs text-slate-600">
                                 <div className="flex justify-between items-center">
-                                    <span className="text-slate-450">Total Submissions</span>
+                                    <span className="text-slate-500">Total Submissions</span>
                                     <span className="font-semibold text-slate-900">{student.applicationCount || 0} applications</span>
                                 </div>
                                 <div className="flex justify-between items-center">
-                                    <span className="text-slate-450 flex items-center gap-1.5">
+                                    <span className="text-slate-500 flex items-center gap-1.5">
                                         <Mail size={12} />
                                         <span>Email</span>
                                     </span>
@@ -167,7 +167,7 @@ function StudentDetails() {
                                     </span>
                                 </div>
                                 <div className="flex justify-between items-center">
-                                    <span className="text-slate-450 flex items-center gap-1.5">
+                                    <span className="text-slate-500 flex items-center gap-1.5">
                                         <Phone size={12} />
                                         <span>Phone</span>
                                     </span>

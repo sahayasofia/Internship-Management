@@ -54,7 +54,7 @@ function SearchSection() {
                             onChange={(event) => setTitle(event.target.value)}
                             onKeyDown={handleKeyDown}
                             placeholder="Title e.g. Frontend"
-                            className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-9.5"
+                            className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-10"
                         />
                     </div>
 
@@ -70,7 +70,7 @@ function SearchSection() {
                             onChange={(event) => setLocation(event.target.value)}
                             onKeyDown={handleKeyDown}
                             placeholder="Location e.g. Mumbai"
-                            className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-9.5"
+                            className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-10"
                         />
                     </div>
 
@@ -83,7 +83,7 @@ function SearchSection() {
                         <select
                             value={category}
                             onChange={(event) => setCategory(event.target.value)}
-                            className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-600 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all cursor-pointer font-medium h-9.5"
+                            className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-600 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all cursor-pointer font-medium h-10"
                         >
                             <option value="">All Categories</option>
                             <option value="Software Engineering">Software Engineering</option>
@@ -96,7 +96,7 @@ function SearchSection() {
                     {/* SEARCH BUTTON */}
                     <button
                         onClick={handleSearch}
-                        className="btn-primary py-2 px-4 text-xs font-semibold w-full shadow-sm h-9.5"
+                        className="btn-primary py-2 px-4 text-xs font-semibold w-full shadow-sm h-10"
                     >
                         Search Database
                     </button>

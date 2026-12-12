@@ -4,7 +4,7 @@ function StatCard({ title, value, icon: Icon, colorClass, borderClass }) {
     return (
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
             <div>
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-2xs font-bold text-slate-500 uppercase tracking-wider">
                     {title}
                 </span>
                 <h2 className="text-2xl font-bold tracking-tight mt-0.5 text-slate-900">

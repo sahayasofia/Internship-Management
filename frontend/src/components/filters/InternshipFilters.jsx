@@ -54,7 +54,7 @@ function InternshipFilters({ onSearch }) {
                         value={filters.title}
                         onChange={handleChange}
                         placeholder="Search job title..."
-                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-9.5"
+                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-10"
                     />
                 </div>
 
@@ -68,7 +68,7 @@ function InternshipFilters({ onSearch }) {
                         value={filters.location}
                         onChange={handleChange}
                         placeholder="City or remote..."
-                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-9.5"
+                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-10"
                     />
                 </div>
 
@@ -81,7 +81,7 @@ function InternshipFilters({ onSearch }) {
                         name="remote"
                         value={filters.remote}
                         onChange={handleChange}
-                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-600 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all cursor-pointer font-medium h-9.5"
+                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-600 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all cursor-pointer font-medium h-10"
                     >
                         <option value="">Work Mode</option>
                         <option value="true">Remote only</option>
@@ -100,12 +100,12 @@ function InternshipFilters({ onSearch }) {
                         value={filters.minStipend}
                         onChange={handleChange}
                         placeholder="Min stipend (₹)..."
-                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-9.5"
+                        className="block w-full pl-9 pr-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all font-medium h-10"
                     />
                 </div>
 
                 {/* Action buttons */}
-                <div className="flex items-center gap-2 h-9.5">
+                <div className="flex items-center gap-2 h-10">
                     <button
                         onClick={search}
                         className="btn-primary flex-1 py-2 px-3 text-xs font-semibold h-full shadow-sm justify-center cursor-pointer"

@@ -24,9 +24,9 @@ function HowItWorks() {
                     {steps.map((step, index) => {
                         const Icon = step.icon;
                         return (
-                            <div key={index} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-slate-350 transition-all duration-200 text-center relative group flex flex-col justify-between h-full">
+                            <div key={index} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-slate-400 transition-all duration-200 text-center relative group flex flex-col justify-between h-full">
                                 {/* Step number tag */}
-                                <div className="absolute top-3 right-3 text-[10px] font-extrabold text-slate-400 bg-slate-50 border border-slate-150 px-2 py-0.5 rounded-full">
+                                <div className="absolute top-3 right-3 text-2xs font-extrabold text-slate-400 bg-slate-50 border border-slate-100 px-2 py-0.5 rounded-full">
                                     0{index + 1}
                                 </div>
                                 <div>

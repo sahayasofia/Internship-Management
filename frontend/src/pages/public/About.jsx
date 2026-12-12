@@ -58,7 +58,7 @@ function About() {
             <section className="bg-white border-b border-slate-200">
                 <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
                     <div className="max-w-3xl">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-2xs font-bold uppercase tracking-wider">
                             About the Platform
                         </span>
 
@@ -97,7 +97,7 @@ function About() {
             <section className="max-w-7xl mx-auto px-6 py-12">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                     <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-blue-600">
                             Our Purpose
                         </span>
 
@@ -140,14 +140,14 @@ function About() {
                         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="border border-slate-700 rounded-xl p-4">
                                 <p className="text-lg font-bold">Search</p>
-                                <p className="text-[11px] text-slate-400 mt-1">
+                                <p className="text-xs text-slate-400 mt-1">
                                     Discover relevant roles
                                 </p>
                             </div>
 
                             <div className="border border-slate-700 rounded-xl p-4">
                                 <p className="text-lg font-bold">Track</p>
-                                <p className="text-[11px] text-slate-400 mt-1">
+                                <p className="text-xs text-slate-400 mt-1">
                                     Follow application progress
                                 </p>
                             </div>
@@ -160,7 +160,7 @@ function About() {
             <section className="bg-white border-y border-slate-200">
                 <div className="max-w-7xl mx-auto px-6 py-12">
                     <div className="max-w-2xl">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-blue-600">
                             Platform Capabilities
                         </span>
 

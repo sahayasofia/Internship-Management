@@ -31,7 +31,7 @@ function AdminTopNavbar({ onToggleSidebar }) {
 
                 <div className="flex items-center gap-1.5 text-xs">
                     <span className="hidden md:inline text-slate-400 font-medium">Console</span>
-                    <span className="hidden md:inline text-slate-355">/</span>
+                    <span className="hidden md:inline text-slate-400">/</span>
                     <span className="text-slate-900 font-bold tracking-tight text-sm md:text-xs">
                         {getPageTitle()}
                     </span>
@@ -67,7 +67,7 @@ function AdminTopNavbar({ onToggleSidebar }) {
                         <h3 className="text-xs font-bold text-slate-900 leading-none">
                             {fullName}
                         </h3>
-                        <span className="text-[9px] text-emerald-600 font-semibold uppercase tracking-wider">
+                        <span className="text-3xs text-emerald-600 font-semibold uppercase tracking-wider">
                             Administrator
                         </span>
                     </div>

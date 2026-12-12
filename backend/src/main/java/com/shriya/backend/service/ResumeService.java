@@ -28,13 +28,13 @@ public class ResumeService {
         StudentProfile student = studentProfileRepository
                 .findByUserId(userId)
                 .orElseThrow(
-                        () -> new RuntimeException("Student not found")
+                        () -> new IllegalArgumentException("Student profile not found. Please log in again.")
                 );
 
 
         // Check empty file
         if (file.isEmpty()) {
-            throw new RuntimeException(
+            throw new IllegalArgumentException(
                     "Please select a file."
             );
         }
@@ -46,7 +46,7 @@ public class ResumeService {
         if (originalFilename == null ||
                 !originalFilename.toLowerCase().endsWith(".pdf")) {
 
-            throw new RuntimeException(
+            throw new IllegalArgumentException(
                     "Only PDF resumes are allowed."
             );
         }
@@ -58,14 +58,25 @@ public class ResumeService {
 
 
         // Upload PDF to Cloudinary
-        Map uploadResult = cloudinary.uploader().upload(
-                file.getBytes(),
-                ObjectUtils.asMap(
-                        "resource_type", "raw",
-                        "folder", "internsphere/resumes",
-                        "public_id", publicId
-                )
-        );
+        Map uploadResult;
+
+        try {
+            uploadResult = cloudinary.uploader().upload(
+                    file.getBytes(),
+                    ObjectUtils.asMap(
+                            "resource_type", "raw",
+                            "folder", "internsphere/resumes",
+                            "public_id", publicId
+                    )
+            );
+        } catch (Exception e) {
+            // Usually wrong CLOUDINARY_CLOUD_NAME / API_KEY / API_SECRET
+            throw new IllegalStateException(
+                    "Cloudinary rejected the upload (check the Cloudinary credentials): "
+                            + e.getMessage(),
+                    e
+            );
+        }
 
 
         // Get secure Cloudinary URL

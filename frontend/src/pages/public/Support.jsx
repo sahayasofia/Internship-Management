@@ -288,7 +288,7 @@ function Support() {
                                             </div>
 
                                             <div>
-                                                <span className="text-[9px] uppercase tracking-wider font-bold text-blue-600">
+                                                <span className="text-3xs uppercase tracking-wider font-bold text-blue-600">
                                                     {faq.category}
                                                 </span>
 

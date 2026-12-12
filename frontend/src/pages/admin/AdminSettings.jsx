@@ -73,7 +73,7 @@ function AdminSettings() {
                 {/* Header title banner */}
                 <div className="bg-white rounded-xl border border-slate-200 p-4 md:p-5 shadow-sm">
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-blue-50 border border-blue-100 text-blue-650 rounded-xl">
+                        <div className="p-2.5 bg-blue-50 border border-blue-100 text-blue-600 rounded-xl">
                             <Settings size={20} />
                         </div>
                         <div className="text-left">
@@ -92,13 +92,13 @@ function AdminSettings() {
                     {/* Left Column: Form config */}
                     <div className="lg:col-span-2">
                         <div className="bg-white rounded-xl border border-slate-200 p-4 md:p-5 shadow-sm space-y-4">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+                            <h2 className="text-base font-semibold tracking-tight text-slate-900 border-b border-slate-100 pb-2">
                                 System Configuration Parameters
                             </h2>
 
                             <div className="space-y-3">
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Portal Branding Title
                                     </label>
                                     <div className="relative">
@@ -114,7 +114,7 @@ function AdminSettings() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Helpdesk Support Email
                                     </label>
                                     <div className="relative">
@@ -130,7 +130,7 @@ function AdminSettings() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Maximum Active Applications Per Student
                                     </label>
                                     <div className="relative">
@@ -146,7 +146,7 @@ function AdminSettings() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Default Internship Term (Duration)
                                     </label>
                                     <div className="relative">
@@ -181,38 +181,38 @@ function AdminSettings() {
                         <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-4">
                             <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
                                 <Info size={14} className="text-slate-500" />
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                                <h2 className="text-base font-semibold tracking-tight text-slate-900">
                                     About InternSphere
                                 </h2>
                             </div>
 
-                            <div className="space-y-2.5 text-[11px] text-slate-600">
+                            <div className="space-y-2.5 text-xs text-slate-600">
                                 <div className="flex justify-between items-center border-b border-slate-50 pb-1.5">
                                     <span className="text-slate-400">Application</span>
                                     <span className="font-semibold text-slate-900">InternSphere Portal</span>
                                 </div>
                                 <div className="flex justify-between items-center border-b border-slate-50 pb-1.5">
-                                    <span className="text-slate-450">Version Release</span>
+                                    <span className="text-slate-500">Version Release</span>
                                     <span className="font-semibold text-slate-900">v1.0.0-GA</span>
                                 </div>
                                 <div className="flex justify-between items-center border-b border-slate-50 pb-1.5">
-                                    <span className="text-slate-450">Frontend Engine</span>
+                                    <span className="text-slate-500">Frontend Engine</span>
                                     <span className="font-semibold text-slate-900">React + Tailwind</span>
                                 </div>
                                 <div className="flex justify-between items-center border-b border-slate-50 pb-1.5">
-                                    <span className="text-slate-450">Backend Core</span>
+                                    <span className="text-slate-500">Backend Core</span>
                                     <span className="font-semibold text-slate-900">Spring Boot REST API</span>
                                 </div>
                                 <div className="flex justify-between items-center border-b border-slate-50 pb-1.5">
-                                    <span className="text-slate-450">Database Engine</span>
+                                    <span className="text-slate-500">Database Engine</span>
                                     <span className="font-semibold text-slate-900">MySQL Server</span>
                                 </div>
                                 <div className="flex justify-between items-center border-b border-slate-50 pb-1.5">
-                                    <span className="text-slate-450">System Developer</span>
+                                    <span className="text-slate-500">System Developer</span>
                                     <span className="font-semibold text-slate-900">Shriya Kushte</span>
                                 </div>
                                 <div className="flex justify-between items-center">
-                                    <span className="text-slate-450">Build State</span>
+                                    <span className="text-slate-500">Build State</span>
                                     <span className="font-bold text-green-600">Production Ready</span>
                                 </div>
                             </div>

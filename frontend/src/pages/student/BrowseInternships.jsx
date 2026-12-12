@@ -240,7 +240,7 @@ function BrowseInternships() {
 
                 {!loading && (
 
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg shrink-0 w-fit">
+                    <div className="text-2xs font-bold text-slate-500 uppercase tracking-wider bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg shrink-0 w-fit">
 
 
                         {internships.length} Available{" "}
@@ -317,7 +317,7 @@ function BrowseInternships() {
 
             ) : internships.length === 0 ? (
                 <div className="py-12 px-6 text-center border border-dashed border-slate-200 bg-white rounded-xl shadow-sm max-w-md mx-auto my-6">
-                    <div className="w-12 h-12 rounded-full bg-slate-50 border border-slate-150 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                    <div className="w-12 h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-400">
                         <SearchX size={22} />
                     </div>
                     <h3 className="text-sm font-bold text-slate-900">

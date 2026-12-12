@@ -232,7 +232,7 @@ function StudentInternshipDetails() {
                                 </span>
                             </span>
                         </div>
-                        <div className="font-extrabold uppercase tracking-wider text-[10px] bg-white border border-current px-2.5 py-0.5 rounded-full shrink-0">
+                        <div className="font-extrabold uppercase tracking-wider text-2xs bg-white border border-current px-2.5 py-0.5 rounded-full shrink-0">
                             Status: {application.status}
                         </div>
                     </div>
@@ -242,7 +242,7 @@ function StudentInternshipDetails() {
                 <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                         <div className="space-y-1.5">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
                                 {internship.status || "OPEN"}
                             </span>
 
@@ -266,7 +266,7 @@ function StudentInternshipDetails() {
                                 className={`inline-flex items-center justify-center p-2.5 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer h-10 w-10 ${
                                     saved
                                         ? "bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100/50"
-                                        : "bg-white border-slate-200 text-slate-650 hover:text-slate-900 hover:bg-slate-50"
+                                        : "bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                                 }`}
                             >
                                 <Bookmark size={16} className={saved ? "fill-rose-600 text-rose-600" : ""} />
@@ -290,7 +290,7 @@ function StudentInternshipDetails() {
                 {/* Internship Summary Quick Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Location & Mode
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -300,7 +300,7 @@ function StudentInternshipDetails() {
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Stipend
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -310,7 +310,7 @@ function StudentInternshipDetails() {
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Duration
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -320,7 +320,7 @@ function StudentInternshipDetails() {
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Application Deadline
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -340,7 +340,7 @@ function StudentInternshipDetails() {
                                 <h2 className="text-sm font-extrabold text-slate-900 tracking-tight border-b border-slate-100 pb-2.5">
                                     Role Description
                                 </h2>
-                                <div className="mt-3 text-xs text-slate-655 leading-relaxed whitespace-pre-wrap">
+                                <div className="mt-3 text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
                                     {internship.description || "No full description details provided."}
                                 </div>
                             </div>
@@ -351,7 +351,7 @@ function StudentInternshipDetails() {
                                     Qualifications & Required Skills
                                 </h2>
                                 <div className="mt-3">
-                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2">
+                                    <p className="text-2xs text-slate-400 font-bold uppercase tracking-wider mb-2">
                                         REQUIRED SKILLS CHIPS
                                     </p>
                                     <div className="flex flex-wrap gap-2">
@@ -401,7 +401,7 @@ function StudentInternshipDetails() {
                                 </div>
 
                                 <div className="border-t border-slate-100 pt-3">
-                                    <div className="flex justify-between text-[11px] font-bold text-slate-800 mb-1">
+                                    <div className="flex justify-between text-xs font-bold text-slate-800 mb-1">
                                         <span>Skills Match Rating</span>
                                         <span className="text-blue-600">{match.matchPercentage}%</span>
                                     </div>
@@ -413,7 +413,7 @@ function StudentInternshipDetails() {
                                         />
                                     </div>
 
-                                    <p className="text-[10px] text-slate-500 mt-2 font-medium">
+                                    <p className="text-2xs text-slate-500 mt-2 font-medium">
                                         Matched {match.matchedSkillCount} of {match.totalRequiredSkills} required skills from your profile.
                                     </p>
                                 </div>
@@ -421,11 +421,11 @@ function StudentInternshipDetails() {
                                 {/* Matched & Missing Skills lists */}
                                 <div className="space-y-3 pt-1 border-t border-slate-100">
                                     <div>
-                                        <h4 className="text-[10px] font-bold uppercase tracking-wider text-green-600 mb-1.5">
+                                        <h4 className="text-2xs font-bold uppercase tracking-wider text-green-600 mb-1.5">
                                             Matched Skills
                                         </h4>
                                         {match.matchedSkills?.length === 0 ? (
-                                            <p className="text-[10px] text-slate-400 italic">
+                                            <p className="text-2xs text-slate-400 italic">
                                                 None of your skills matched this posting.
                                             </p>
                                         ) : (
@@ -441,18 +441,18 @@ function StudentInternshipDetails() {
                                     </div>
 
                                     <div>
-                                        <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-450 mb-1.5">
+                                        <h4 className="text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Missing Skills
                                         </h4>
                                         {match.missingSkills?.length === 0 ? (
-                                            <p className="text-[10px] text-green-650 font-bold">
+                                            <p className="text-2xs text-green-600 font-bold">
                                                 Excellent! You possess all required skills.
                                             </p>
                                         ) : (
                                             <div className="space-y-1">
                                                 {match.missingSkills?.map(skill => (
                                                     <div key={skill} className="flex items-center gap-1.5 text-xs text-slate-500">
-                                                        <span className="h-1.5 w-1.5 rounded-full bg-slate-350 shrink-0" />
+                                                        <span className="h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0" />
                                                         <span>{skill}</span>
                                                     </div>
                                                 ))}

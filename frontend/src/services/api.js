@@ -5,6 +5,8 @@ export const API_BASE_URL =
 
 const api = axios.create({
     baseURL: API_BASE_URL,
+    // Fail instead of spinning forever when the server does not answer
+    timeout: 20000,
 });
 
 api.interceptors.request.use(

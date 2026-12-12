@@ -5,23 +5,23 @@ function ActionCard({ icon: Icon, title, subtitle, onClick, badge }) {
     return (
         <button
             onClick={onClick}
-            className="w-full bg-white border border-slate-200 rounded-lg p-2.5 hover:border-slate-350 hover:shadow-[0_1px_3px_0_rgba(0,0,0,0.01)] transition-all duration-150 text-left flex items-center justify-between group cursor-pointer"
+            className="w-full bg-white border border-slate-200 rounded-lg p-2.5 hover:border-slate-400 hover:shadow-[0_1px_3px_0_rgba(0,0,0,0.01)] transition-all duration-150 text-left flex items-center justify-between group cursor-pointer"
         >
             <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                <div className="bg-slate-50 border border-slate-150 p-2 rounded-lg text-slate-700 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-150 flex-shrink-0">
+                <div className="bg-slate-50 border border-slate-100 p-2 rounded-lg text-slate-700 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-150 flex-shrink-0">
                     <Icon size={14} />
                 </div>
                 <div className="min-w-0">
                     <h3 className="font-bold text-xs text-slate-900 leading-tight truncate">
                         {title}
                     </h3>
-                    <p className="text-[10px] text-slate-500 mt-0.5 truncate">
+                    <p className="text-2xs text-slate-500 mt-0.5 truncate">
                         {subtitle}
                     </p>
                 </div>
             </div>
             {badge && (
-                <span className="text-[8px] font-extrabold uppercase tracking-wider bg-blue-50 border border-blue-100 text-blue-700 px-1.5 py-0.5 rounded flex-shrink-0">
+                <span className="text-3xs font-extrabold uppercase tracking-wider bg-blue-50 border border-blue-100 text-blue-700 px-1.5 py-0.5 rounded flex-shrink-0">
                     {badge}
                 </span>
             )}

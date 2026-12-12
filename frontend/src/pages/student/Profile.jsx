@@ -158,6 +158,21 @@ function Profile() {
         setFormData({ ...formData, [name]: value });
     }
 
+    // The edit form renders at the top of the column, so when it is opened from a
+    // section further down (e.g. "Edit Skills") scroll it into view and focus the field.
+    function openEditor(fieldName) {
+        setEditMode(true);
+        setTimeout(() => {
+            document
+                .getElementById("profile-edit-form")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (fieldName) {
+                document.querySelector(`#profile-edit-form [name="${fieldName}"]`)
+                    ?.focus({ preventScroll: true });
+            }
+        }, 0);
+    }
+
     async function handleSubmit(e) {
         e.preventDefault();
         try {
@@ -194,6 +209,17 @@ function Profile() {
             return;
         }
 
+        if (!resumeFile.name.toLowerCase().endsWith(".pdf")) {
+            toast.error("Only PDF resumes are allowed.");
+            return;
+        }
+
+        // Matches spring.servlet.multipart.max-file-size on the backend
+        if (resumeFile.size > 5 * 1024 * 1024) {
+            toast.error("Resume must be smaller than 5 MB.");
+            return;
+        }
+
         try {
             setUploading(true);
             const response = await uploadResume(userId, resumeFile);
@@ -202,7 +228,10 @@ function Profile() {
             await loadProfileData();
         } catch (error) {
             console.error("Failed to upload resume file", error);
-            toast.error("Resume upload failed.");
+            toast.error(
+                error.response?.data?.message ||
+                (error.response ? "Resume upload failed." : "Cannot reach the server.")
+            );
         } finally {
             setUploading(false);
         }
@@ -435,7 +464,7 @@ function Profile() {
                                     {avatarUrl && (
                                         <button
                                             onClick={handleRemoveAvatar}
-                                            className="text-[10px] text-rose-500 hover:text-rose-700 underline cursor-pointer"
+                                            className="text-2xs text-rose-500 hover:text-rose-700 underline cursor-pointer"
                                             title="Remove profile photo"
                                         >
                                             Remove photo
@@ -486,13 +515,13 @@ function Profile() {
                     <div className="lg:col-span-8 space-y-5">
                         {editMode ? (
                             /* Edit Mode Form Card */
-                            <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+                            <form id="profile-edit-form" onSubmit={handleSubmit} className="scroll-mt-24 bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 border-b border-slate-100 pb-2">
                                     Modify Core Profile Details
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Full Name
                                         </label>
                                         <input
@@ -501,11 +530,11 @@ function Profile() {
                                             value={formData.fullName || ""}
                                             onChange={handleChange}
                                             placeholder="John Doe"
-                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-9.5"
+                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-10"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Phone Number
                                         </label>
                                         <input
@@ -514,14 +543,14 @@ function Profile() {
                                             value={formData.phone || ""}
                                             onChange={handleChange}
                                             placeholder="+91 99999 99999"
-                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-9.5"
+                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-10"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     <div className="sm:col-span-2">
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             College / University
                                         </label>
                                         <input
@@ -530,11 +559,11 @@ function Profile() {
                                             value={formData.college || ""}
                                             onChange={handleChange}
                                             placeholder="Indian Institute of Technology"
-                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-9.5"
+                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-10"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Graduation Year
                                         </label>
                                         <input
@@ -544,14 +573,14 @@ function Profile() {
                                             value={formData.graduationYear || ""}
                                             onChange={handleChange}
                                             placeholder="2026"
-                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-9.5"
+                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-10"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Degree & Major
                                         </label>
                                         <input
@@ -560,12 +589,12 @@ function Profile() {
                                             value={formData.degree || ""}
                                             onChange={handleChange}
                                             placeholder="B.Tech Computer Science"
-                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-9.5"
+                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-10"
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Skills (comma separated)
                                         </label>
                                         <input
@@ -573,13 +602,13 @@ function Profile() {
                                             value={formData.skills || ""}
                                             onChange={handleChange}
                                             placeholder="React, Spring Boot, MySQL, Java"
-                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-9.5"
+                                            className="block w-full px-3 py-2 border border-slate-200 bg-slate-50/50 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:bg-white text-xs transition-all font-medium h-10"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Biography / Career Summary
                                     </label>
                                     <textarea
@@ -616,11 +645,11 @@ function Profile() {
 
                         {/* Biography / Career Summary */}
                         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 border-b border-slate-100 pb-2">
+                            <h3 className="text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5 border-b border-slate-100 pb-2">
                                 <Compass size={14} className="text-slate-500" />
                                 <span>Career Summary</span>
                             </h3>
-                            <p className="text-xs text-slate-655 leading-relaxed whitespace-pre-wrap">
+                            <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
                                 {formData.bio || "No biography/career summary provided yet. Click 'Edit Core Info' to write one."}
                             </p>
                         </div>
@@ -628,13 +657,14 @@ function Profile() {
                         {/* Skills Section */}
                         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5">
                                     <Award size={14} className="text-slate-500" />
                                     <span>Skills & Competencies</span>
                                 </h3>
                                 <button
-                                    onClick={() => setEditMode(true)}
-                                    className="text-[10px] font-bold text-blue-600 hover:text-blue-800 cursor-pointer"
+                                    type="button"
+                                    onClick={() => openEditor("skills")}
+                                    className="text-2xs font-bold text-blue-600 hover:text-blue-800 cursor-pointer"
                                 >
                                     Edit Skills
                                 </button>
@@ -658,13 +688,13 @@ function Profile() {
                         {/* Dynamic Education History */}
                         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5">
                                     <GraduationCap size={15} className="text-slate-500" />
                                     <span>Education History</span>
                                 </h3>
                                 <button
                                     onClick={() => openEducationModal()}
-                                    className="btn-secondary py-1 px-2.5 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                    className="btn-secondary py-1 px-2.5 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                                 >
                                     <Plus size={12} />
                                     <span>Add Education</span>
@@ -676,18 +706,18 @@ function Profile() {
                             ) : (
                                 <div className="space-y-3">
                                     {educationList.map((edu) => (
-                                        <div key={edu.id} className="p-3.5 border border-slate-150 bg-slate-50/40 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:border-slate-300 transition-all">
+                                        <div key={edu.id} className="p-3.5 border border-slate-100 bg-slate-50/40 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:border-slate-300 transition-all">
                                             <div className="space-y-1">
                                                 <div className="flex items-center gap-2">
                                                     <span className="text-xs font-bold text-slate-900">{edu.institution}</span>
-                                                    <span className="text-[10px] font-bold bg-blue-50 border border-blue-100 text-blue-700 px-2 py-0.5 rounded">
+                                                    <span className="text-2xs font-bold bg-blue-50 border border-blue-100 text-blue-700 px-2 py-0.5 rounded">
                                                         {edu.level}
                                                     </span>
                                                 </div>
                                                 <p className="text-xs text-slate-600">
                                                     {edu.board ? `${edu.board} • ` : ""}Score: <span className="font-semibold text-slate-800">{edu.score}</span>
                                                 </p>
-                                                <p className="text-[11px] text-slate-400">
+                                                <p className="text-xs text-slate-400">
                                                     Passing Year: {edu.passingYear}
                                                 </p>
                                             </div>
@@ -717,13 +747,13 @@ function Profile() {
                         {/* Projects Section */}
                         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5">
                                     <FolderGit2 size={15} className="text-slate-500" />
                                     <span>Projects & Portfolio</span>
                                 </h3>
                                 <button
                                     onClick={() => openProjectModal()}
-                                    className="btn-secondary py-1 px-2.5 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                    className="btn-secondary py-1 px-2.5 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                                 >
                                     <Plus size={12} />
                                     <span>Add Project</span>
@@ -735,7 +765,7 @@ function Profile() {
                             ) : (
                                 <div className="space-y-3">
                                     {projectsList.map((proj) => (
-                                        <div key={proj.id} className="p-4 border border-slate-150 bg-slate-50/40 rounded-lg space-y-2 group hover:border-slate-300 transition-all">
+                                        <div key={proj.id} className="p-4 border border-slate-100 bg-slate-50/40 rounded-lg space-y-2 group hover:border-slate-300 transition-all">
                                             <div className="flex items-start justify-between gap-2">
                                                 <h4 className="text-xs font-bold text-slate-900">{proj.title}</h4>
                                                 <div className="flex items-center gap-1.5">
@@ -753,12 +783,12 @@ function Profile() {
                                                 </div>
                                             </div>
 
-                                            <p className="text-xs text-slate-655 leading-relaxed">{proj.description}</p>
+                                            <p className="text-xs text-slate-600 leading-relaxed">{proj.description}</p>
 
                                             {proj.technologies && (
                                                 <div className="flex flex-wrap gap-1 pt-1">
                                                     {proj.technologies.split(",").map((tech, idx) => (
-                                                        <span key={idx} className="text-[10px] font-semibold bg-slate-200/60 text-slate-700 px-2 py-0.5 rounded">
+                                                        <span key={idx} className="text-2xs font-semibold bg-slate-200/60 text-slate-700 px-2 py-0.5 rounded">
                                                             {tech.trim()}
                                                         </span>
                                                     ))}
@@ -773,13 +803,13 @@ function Profile() {
                         {/* Certifications Section */}
                         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5">
                                     <BookOpen size={15} className="text-slate-500" />
                                     <span>Certifications & Credentials</span>
                                 </h3>
                                 <button
                                     onClick={() => openCertModal()}
-                                    className="btn-secondary py-1 px-2.5 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                    className="btn-secondary py-1 px-2.5 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                                 >
                                     <Plus size={12} />
                                     <span>Add Certification</span>
@@ -791,7 +821,7 @@ function Profile() {
                             ) : (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     {certificationsList.map((cert) => (
-                                        <div key={cert.id} className="p-3.5 border border-slate-150 bg-slate-50/40 rounded-lg space-y-1.5 flex flex-col justify-between group hover:border-slate-300 transition-all">
+                                        <div key={cert.id} className="p-3.5 border border-slate-100 bg-slate-50/40 rounded-lg space-y-1.5 flex flex-col justify-between group hover:border-slate-300 transition-all">
                                             <div>
                                                 <div className="flex items-center justify-between gap-2">
                                                     <h4 className="text-xs font-bold text-slate-900">{cert.name}</h4>
@@ -805,10 +835,10 @@ function Profile() {
                                                     </div>
                                                 </div>
                                                 <p className="text-xs text-slate-600 font-medium">{cert.issuingOrganization}</p>
-                                                <p className="text-[10px] text-slate-400">Issued: {cert.issueDate}</p>
+                                                <p className="text-2xs text-slate-400">Issued: {cert.issueDate}</p>
                                             </div>
                                             {cert.credentialLink && (
-                                                <a href={cert.credentialLink} target="_blank" rel="noreferrer" className="text-[11px] font-semibold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 pt-1">
+                                                <a href={cert.credentialLink} target="_blank" rel="noreferrer" className="text-xs font-semibold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 pt-1">
                                                     <span>View Credential</span>
                                                     <ExternalLink size={10} />
                                                 </a>
@@ -822,13 +852,13 @@ function Profile() {
                         {/* Experience Section (Optional) */}
                         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 flex items-center gap-1.5">
                                     <Briefcase size={15} className="text-slate-500" />
                                     <span>Experience (Optional)</span>
                                 </h3>
                                 <button
                                     onClick={() => openExpModal()}
-                                    className="btn-secondary py-1 px-2.5 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                    className="btn-secondary py-1 px-2.5 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                                 >
                                     <Plus size={12} />
                                     <span>Add Experience</span>
@@ -840,7 +870,7 @@ function Profile() {
                             ) : (
                                 <div className="space-y-3">
                                     {experienceList.map((exp) => (
-                                        <div key={exp.id} className="p-4 border border-slate-150 bg-slate-50/40 rounded-lg space-y-1.5 group hover:border-slate-300 transition-all">
+                                        <div key={exp.id} className="p-4 border border-slate-100 bg-slate-50/40 rounded-lg space-y-1.5 group hover:border-slate-300 transition-all">
                                             <div className="flex items-start justify-between gap-2">
                                                 <div>
                                                     <h4 className="text-xs font-bold text-slate-900">{exp.role}</h4>
@@ -855,7 +885,7 @@ function Profile() {
                                                     </button>
                                                 </div>
                                             </div>
-                                            <p className="text-xs text-slate-655 leading-relaxed">{exp.description}</p>
+                                            <p className="text-xs text-slate-600 leading-relaxed">{exp.description}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -868,7 +898,7 @@ function Profile() {
                         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
                             <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5">
                                 <FileText size={16} className="text-slate-700" />
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                                <h2 className="text-base font-semibold tracking-tight text-slate-900">
                                     Resume Control Desk
                                 </h2>
                             </div>
@@ -881,7 +911,7 @@ function Profile() {
                                             <CheckCircle2 size={16} className="text-green-500 shrink-0" />
                                             <div>
                                                 <p className="font-bold">Resume Active</p>
-                                                <p className="text-[10px] text-green-650 mt-0.5">Uploaded and active for applications.</p>
+                                                <p className="text-2xs text-green-600 mt-0.5">Uploaded and active for applications.</p>
                                             </div>
                                         </div>
                                         <a
@@ -903,7 +933,7 @@ function Profile() {
 
                             {/* Upload / Replace Form */}
                             <div className="border-t border-slate-100 pt-3.5 space-y-3">
-                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                <label className="block text-2xs font-bold uppercase tracking-wider text-slate-400">
                                     {formData.resumeUrl ? "Replace Resume (PDF)" : "Upload Resume (PDF)"}
                                 </label>
                                 <input

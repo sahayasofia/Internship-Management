@@ -102,7 +102,7 @@ function NotificationBell() {
             >
                 <Bell size={18} />
                 {count > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-2xs font-bold px-1.5 py-0.2 rounded-full">
                         {count}
                     </span>
                 )}
@@ -111,12 +111,12 @@ function NotificationBell() {
             {open && (
                 <div className="absolute right-0 mt-3 w-96 bg-white rounded-xl border border-slate-200 shadow-xl z-50 overflow-hidden">
                     <div className="p-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                        <h2 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
+                        <h2 className="font-semibold text-base text-slate-900 tracking-tight">
                             Notifications ({count} Unread)
                         </h2>
                         <button
                             onClick={() => { setOpen(false); navigate("/notifications"); }}
-                            className="text-[11px] font-bold text-blue-600 hover:text-blue-800 cursor-pointer"
+                            className="text-xs font-bold text-blue-600 hover:text-blue-800 cursor-pointer"
                         >
                             View Center →
                         </button>
@@ -143,10 +143,10 @@ function NotificationBell() {
                                     <h3 className="font-bold text-slate-900 leading-tight">
                                         {notification.title}
                                     </h3>
-                                    <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">
+                                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">
                                         {notification.message}
                                     </p>
-                                    <span className="text-[10px] text-slate-400 mt-1.5 block font-medium">
+                                    <span className="text-2xs text-slate-400 mt-1.5 block font-medium">
                                         {formatDate(notification.createdAt)}
                                     </span>
                                 </div>

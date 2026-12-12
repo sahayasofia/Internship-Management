@@ -73,7 +73,7 @@ function AdminSidebar({ isOpen, onClose }) {
                         <h1 className="text-sm font-bold text-white tracking-tight leading-none">
                             InternSphere
                         </h1>
-                        <p className="text-[9px] text-emerald-500 mt-1 uppercase font-semibold tracking-wider">
+                        <p className="text-3xs text-emerald-500 mt-1 uppercase font-semibold tracking-wider">
                             Admin Console
                         </p>
                     </div>
@@ -95,7 +95,7 @@ function AdminSidebar({ isOpen, onClose }) {
                                     : "text-slate-400 hover:bg-slate-800/40 hover:text-slate-200"
                                 }`}
                             >
-                                <Icon size={16} className={`shrink-0 transition-colors ${active ? "text-white" : "text-slate-500 group-hover:text-slate-350"}`} />
+                                <Icon size={16} className={`shrink-0 transition-colors ${active ? "text-white" : "text-slate-500 group-hover:text-slate-400"}`} />
                                 <span>{item.title}</span>
                             </Link>
                         );

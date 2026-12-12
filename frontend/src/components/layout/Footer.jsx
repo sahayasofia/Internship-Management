@@ -28,7 +28,7 @@ function Footer() {
 
                     {/* Column 2: Quick Links */}
                     <div>
-                        <h3 className="text-white font-bold uppercase tracking-wider text-[11px] mb-3.5">
+                        <h3 className="text-white font-bold uppercase tracking-wider text-xs mb-3.5">
                             Quick Links
                         </h3>
                         <ul className="space-y-2 text-xs">
@@ -57,7 +57,7 @@ function Footer() {
 
                     {/* Column 3: Resources */}
                     <div>
-                        <h3 className="text-white font-bold uppercase tracking-wider text-[11px] mb-3.5">
+                        <h3 className="text-white font-bold uppercase tracking-wider text-xs mb-3.5">
                             Resources
                         </h3>
                         <ul className="space-y-2 text-xs">
@@ -86,7 +86,7 @@ function Footer() {
 
                     {/* Column 4: Connect */}
                     <div>
-                        <h3 className="text-white font-bold uppercase tracking-wider text-[11px] mb-3.5">
+                        <h3 className="text-white font-bold uppercase tracking-wider text-xs mb-3.5">
                             Connect
                         </h3>
                         <p className="text-slate-400 text-xs leading-relaxed mb-3">
@@ -132,7 +132,7 @@ function Footer() {
                 </div>
 
                 {/* Bottom Bar: Copyright & Developer Credit */}
-                <div className="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+                <div className="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                     <p>© {currentYear} InternSphere. All Rights Reserved.</p>
 
                     <div className="flex items-center gap-1.5 font-medium text-slate-400">

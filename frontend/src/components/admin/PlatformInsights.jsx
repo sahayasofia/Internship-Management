@@ -4,14 +4,14 @@ function InsightCard({ title, value, icon: Icon }) {
     return (
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
             <div className="min-w-0">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-2xs font-bold uppercase tracking-wider text-slate-500">
                     {title}
                 </span>
                 <h4 className="text-xs font-bold mt-1 text-slate-900 truncate" title={value}>
                     {value}
                 </h4>
             </div>
-            <div className="p-2 bg-slate-50 border border-slate-150 rounded-lg text-slate-600 shrink-0">
+            <div className="p-2 bg-slate-50 border border-slate-100 rounded-lg text-slate-600 shrink-0">
                 <Icon size={14} />
             </div>
         </div>
@@ -21,7 +21,7 @@ function InsightCard({ title, value, icon: Icon }) {
 function PlatformInsights({ analytics }) {
     return (
         <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">System Insights</h3>
+            <h3 className="text-base font-semibold tracking-tight text-slate-900">System Insights</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <InsightCard
                     title="Popular Posting"

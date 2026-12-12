@@ -131,7 +131,7 @@ function confirmLogout() {
                             onClick={() => setActiveTab("PROFILE")}
                             className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all shrink-0 md:w-full
                                 ${activeTab === "PROFILE"
-                                    ? "bg-blue-50/50 text-blue-750 font-bold border-b-2 md:border-b-0 md:border-l-2 border-blue-600 rounded-b-none md:rounded-l-none md:rounded-b-lg"
+                                    ? "bg-blue-50/50 text-blue-700 font-bold border-b-2 md:border-b-0 md:border-l-2 border-blue-600 rounded-b-none md:rounded-l-none md:rounded-b-lg"
                                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
                                 }`}
                         >
@@ -142,7 +142,7 @@ function confirmLogout() {
                             onClick={() => setActiveTab("SECURITY")}
                             className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-left cursor-pointer transition-all shrink-0 md:w-full
                                 ${activeTab === "SECURITY"
-                                    ? "bg-blue-50/50 text-blue-750 font-bold border-b-2 md:border-b-0 md:border-l-2 border-blue-600 rounded-b-none md:rounded-l-none md:rounded-b-lg"
+                                    ? "bg-blue-50/50 text-blue-700 font-bold border-b-2 md:border-b-0 md:border-l-2 border-blue-600 rounded-b-none md:rounded-l-none md:rounded-b-lg"
                                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
                                 }`}
                         >
@@ -166,13 +166,13 @@ function confirmLogout() {
                     <div className="flex-1 max-w-xl">
                         {activeTab === "PROFILE" && (
                             <form onSubmit={handleAccountUpdate} className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 shadow-sm space-y-4">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2 mb-3">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 border-b border-slate-100 pb-2 mb-3">
                                     Account Profile Info
                                 </h3>
 
                                 <div className="space-y-3">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Full Name
                                         </label>
                                         <input
@@ -186,7 +186,7 @@ function confirmLogout() {
                                     </div>
 
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                                             Email Address (ID)
                                         </label>
                                         <input
@@ -199,7 +199,7 @@ function confirmLogout() {
 
                                     <div className="grid grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                                            <label className="block text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                                                 User Role
                                             </label>
                                             <input
@@ -210,7 +210,7 @@ function confirmLogout() {
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                                            <label className="block text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                                                 Created At
                                             </label>
                                             <input
@@ -238,13 +238,13 @@ function confirmLogout() {
 
                         {activeTab === "SECURITY" && (
                             <form onSubmit={handlePasswordSubmit} className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 shadow-sm space-y-4">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2 mb-3">
+                                <h3 className="text-base font-semibold tracking-tight text-slate-900 border-b border-slate-100 pb-2 mb-3">
                                     Change Credentials
                                 </h3>
 
                                 <div className="space-y-3">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Current Password
                                         </label>
                                         <input
@@ -259,7 +259,7 @@ function confirmLogout() {
                                     </div>
 
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             New Password
                                         </label>
                                         <input
@@ -274,7 +274,7 @@ function confirmLogout() {
                                     </div>
 
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                        <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                             Confirm New Password
                                         </label>
                                         <input
@@ -305,19 +305,19 @@ function confirmLogout() {
                         {activeTab === "HAZARD" && (
                             <div className="bg-red-50/20 border border-red-200 rounded-xl p-4 md:p-5 space-y-4">
                                 <div>
-                                    <h3 className="text-xs font-bold uppercase tracking-wider text-red-800">
+                                    <h3 className="text-base font-semibold tracking-tight text-red-800">
                                         Danger Zone Options
                                     </h3>
-                                    <p className="text-[10px] text-red-600 mt-0.5 leading-normal">
+                                    <p className="text-2xs text-red-600 mt-0.5 leading-normal">
                                         Actions that immediately destroy sessions or delete credentials.
                                     </p>
                                 </div>
 
-                                <div className="border-t border-red-150 pt-4">
+                                <div className="border-t border-red-100 pt-4">
                                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-white border border-red-100 rounded-lg">
                                         <div>
                                             <h4 className="text-xs font-bold text-slate-900">Sign Out of Account</h4>
-                                            <p className="text-[10px] text-slate-550 mt-0.5">Logs you out from the student portal.</p>
+                                            <p className="text-2xs text-slate-550 mt-0.5">Logs you out from the student portal.</p>
                                         </div>
                                         <button
                                             onClick={logout}
