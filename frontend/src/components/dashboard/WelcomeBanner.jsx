@@ -10,7 +10,7 @@ function WelcomeBanner() {
 
             <div className="relative flex items-center justify-between gap-4">
                 <div className="max-w-xl">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-blue-50 text-[10px] font-bold uppercase tracking-wider text-blue-700 border border-blue-100">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-blue-50 text-2xs font-bold uppercase tracking-wider text-blue-700 border border-blue-100">
                         <Sparkles size={11} />
                         <span>Ready for your next step?</span>
                     </span>

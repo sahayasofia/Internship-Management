@@ -32,7 +32,7 @@ function RecommendedInternships() {
                     <h2 className="text-sm font-bold text-slate-900">
                         Recommended for you
                     </h2>
-                    <p className="text-[10px] text-slate-500 mt-0.5">
+                    <p className="text-2xs text-slate-500 mt-0.5">
                         Roles tailored to match your profile skills
                     </p>
                 </div>
@@ -47,30 +47,30 @@ function RecommendedInternships() {
             ) : internships.length === 0 ? (
                 <div className="py-6 text-center border border-dashed border-slate-200 rounded-xl">
                     <p className="text-xs text-slate-400">No recommendations available yet.</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Complete your profile to get matches.</p>
+                    <p className="text-2xs text-slate-400 mt-0.5">Complete your profile to get matches.</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {internships.slice(0, 3).map((job) => (
                         <div
                             key={job.id}
-                            className="group border border-slate-150 rounded-lg p-3 bg-slate-50/30 hover:bg-white hover:border-slate-350 hover:shadow-[0_1px_3px_0_rgba(0,0,0,0.01)] transition-all duration-150 flex flex-col justify-between"
+                            className="group border border-slate-100 rounded-lg p-3 bg-slate-50/30 hover:bg-white hover:border-slate-400 hover:shadow-[0_1px_3px_0_rgba(0,0,0,0.01)] transition-all duration-150 flex flex-col justify-between"
                         >
                             <div>
                                 <div className="flex justify-between items-start gap-1">
                                     <h3 className="font-bold text-xs text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
                                         {job.title}
                                     </h3>
-                                    <span className="inline-flex items-center gap-0.5 text-[9px] font-bold bg-blue-50 border border-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full flex-shrink-0">
+                                    <span className="inline-flex items-center gap-0.5 text-3xs font-bold bg-blue-50 border border-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full flex-shrink-0">
                                         <Sparkles size={8} />
                                         {job.matchPercentage || "85"}% Match
                                     </span>
                                 </div>
-                                <p className="text-[10px] text-slate-500 mt-0.5 truncate">
+                                <p className="text-2xs text-slate-500 mt-0.5 truncate">
                                     {job.companyName}
                                 </p>
 
-                                <div className="flex flex-wrap items-center gap-2 mt-2.5 text-[10px] text-slate-500">
+                                <div className="flex flex-wrap items-center gap-2 mt-2.5 text-2xs text-slate-500">
                                     <span className="flex items-center gap-0.5">
                                         <MapPin size={10} className="text-slate-400 flex-shrink-0" />
                                         <span className="truncate">{job.location}</span>
@@ -84,7 +84,7 @@ function RecommendedInternships() {
 
                             <button
                                 onClick={() => navigate(`/dashboard/internships/${job.id}`)}
-                                className="btn-secondary w-full mt-3 py-1 px-2 text-[10px] justify-center"
+                                className="btn-secondary w-full mt-3 py-1 px-2 text-2xs justify-center"
                             >
                                 <span>Inspect Position</span>
                                 <ArrowRight size={11} className="flex-shrink-0" />
@@ -97,7 +97,7 @@ function RecommendedInternships() {
             {internships.length > 3 && (
                 <button
                     onClick={() => navigate("/internships")}
-                    className="mt-3.5 w-full text-center text-[10px] font-bold text-slate-500 hover:text-slate-900 hover:underline"
+                    className="mt-3.5 w-full text-center text-2xs font-bold text-slate-500 hover:text-slate-900 hover:underline"
                 >
                     View all recommendations ({internships.length}) &rarr;
                 </button>

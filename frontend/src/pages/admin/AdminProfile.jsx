@@ -120,7 +120,7 @@ function AdminProfile() {
                         <h1 className="text-xl font-bold text-slate-900 tracking-tight leading-tight">
                             {profile.fullName}
                         </h1>
-                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+                        <p className="text-2xs text-slate-500 font-bold uppercase tracking-wider mt-0.5">
                             System Administrator
                         </p>
                     </div>
@@ -131,13 +131,13 @@ function AdminProfile() {
                     {/* Left column: Personal info */}
                     <div className="lg:col-span-2">
                         <div className="bg-white rounded-xl border border-slate-200 p-4 md:p-5 shadow-sm space-y-4">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+                            <h2 className="text-base font-semibold tracking-tight text-slate-900 border-b border-slate-100 pb-2">
                                 Personal Information
                             </h2>
 
                             <div className="space-y-3">
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Full Name
                                     </label>
                                     <div className="relative">
@@ -153,7 +153,7 @@ function AdminProfile() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Email Address
                                     </label>
                                     <div className="relative">
@@ -169,7 +169,7 @@ function AdminProfile() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         System Role
                                     </label>
                                     <div className="relative">
@@ -183,7 +183,7 @@ function AdminProfile() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Joined On
                                     </label>
                                     <div className="relative">
@@ -214,13 +214,13 @@ function AdminProfile() {
                     <div className="space-y-4">
                         {/* Change Password */}
                         <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-4">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+                            <h2 className="text-base font-semibold tracking-tight text-slate-900 border-b border-slate-100 pb-2">
                                 Update Password
                             </h2>
 
                             <div className="space-y-3">
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Current Password
                                     </label>
                                     <div className="relative">
@@ -237,7 +237,7 @@ function AdminProfile() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         New Password
                                     </label>
                                     <div className="relative">
@@ -254,7 +254,7 @@ function AdminProfile() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-2xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                                         Confirm Password
                                     </label>
                                     <div className="relative">
@@ -289,7 +289,7 @@ function AdminProfile() {
                                 System Audit Meta
                             </h2>
 
-                            <div className="space-y-2 text-[11px] text-slate-605">
+                            <div className="space-y-2 text-xs text-slate-605">
                                 <div className="flex justify-between items-center border-b border-slate-50 pb-1.5">
                                     <span className="text-slate-400">Admin Account ID</span>
                                     <span className="font-semibold text-slate-900">#{profile.id}</span>

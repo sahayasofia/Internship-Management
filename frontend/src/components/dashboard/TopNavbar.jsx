@@ -33,7 +33,7 @@ function TopNavbar({ onToggleSidebar }) {
 
                 <div className="flex items-center gap-1.5 text-xs">
                     <span className="hidden md:inline text-slate-400 font-medium">Portal</span>
-                    <span className="hidden md:inline text-slate-355">/</span>
+                    <span className="hidden md:inline text-slate-400">/</span>
                     <span className="text-slate-900 font-bold tracking-tight text-sm md:text-xs">
                         {getPageTitle()}
                     </span>
@@ -69,7 +69,7 @@ function TopNavbar({ onToggleSidebar }) {
                         <h3 className="text-xs font-bold text-slate-900 leading-none">
                             {fullName}
                         </h3>
-                        <span className="text-[9px] text-slate-500 font-medium">
+                        <span className="text-3xs text-slate-500 font-medium">
                             Student Account
                         </span>
                     </div>

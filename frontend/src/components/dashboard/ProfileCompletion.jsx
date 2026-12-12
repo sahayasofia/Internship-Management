@@ -71,11 +71,11 @@ function ProfileCompletion() {
             {/* Header Title */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                 <div>
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <h2 className="text-base font-semibold tracking-tight text-slate-900">
                         Profile completeness
                     </h2>
                 </div>
-                <span className="text-xs font-extrabold text-blue-650 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-extrabold text-blue-600 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
                     {completion}% Completed
                 </span>
             </div>
@@ -88,7 +88,7 @@ function ProfileCompletion() {
                         style={{ width: `${completion}%` }}
                     ></div>
                 </div>
-                <div className="flex items-center justify-between mt-1 text-[10px] text-slate-400 font-semibold uppercase">
+                <div className="flex items-center justify-between mt-1 text-2xs text-slate-400 font-semibold uppercase">
                     <span>Incomplete</span>
                     <span>Ready for match</span>
                 </div>
@@ -96,7 +96,7 @@ function ProfileCompletion() {
 
             {/* Completed Sections List */}
             <div className="space-y-2">
-                <h3 className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sections Audit</h3>
+                <h3 className="text-2xs font-bold uppercase tracking-wider text-slate-400">Sections Audit</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className={`p-2 rounded-lg border text-xs flex items-center justify-between ${sections.account ? "border-green-100 bg-green-50/20 text-green-700 font-semibold" : "border-slate-100 bg-slate-50/50 text-slate-400"}`}>
                         <span>Account details</span>
@@ -118,11 +118,11 @@ function ProfileCompletion() {
             </div>
 
             {/* Document and Metadata specs */}
-            <div className="border-t border-slate-100 pt-3 space-y-2 text-[11px] text-slate-655 font-medium leading-relaxed">
+            <div className="border-t border-slate-100 pt-3 space-y-2 text-xs text-slate-600 font-medium leading-relaxed">
                 <div className="flex justify-between items-center">
                     <span className="text-slate-400">Resume status:</span>
                     {resumeUploaded ? (
-                        <span className="text-green-755 font-bold flex items-center gap-1">
+                        <span className="text-green-700 font-bold flex items-center gap-1">
                             <FileText size={12} />
                             <span>Active Upload</span>
                         </span>

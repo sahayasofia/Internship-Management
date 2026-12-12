@@ -32,7 +32,7 @@ function InternshipTable({ internships, onEdit, onDelete, onCreate }) {
             <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200/80 text-left">
                     <thead className="bg-slate-50/80">
-                        <tr className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <tr className="text-xs font-bold uppercase tracking-wider text-slate-500">
                             <th className="px-4 py-3">Position Title</th>
                             <th className="px-4 py-3">Company</th>
                             <th className="px-4 py-3">Location & Mode</th>
@@ -58,7 +58,7 @@ function InternshipTable({ internships, onEdit, onDelete, onCreate }) {
                                         <MapPin size={13} className="text-slate-400 shrink-0" />
                                         <span>{internship.location || "N/A"}</span>
                                         {internship.isRemote && (
-                                            <span className="text-[10px] bg-blue-50 text-blue-700 font-bold px-1.5 py-0.2 rounded border border-blue-100">
+                                            <span className="text-2xs bg-blue-50 text-blue-700 font-bold px-1.5 py-0.2 rounded border border-blue-100">
                                                 Remote
                                             </span>
                                         )}
@@ -74,7 +74,7 @@ function InternshipTable({ internships, onEdit, onDelete, onCreate }) {
                                     <div className="flex items-center justify-end gap-1.5">
                                         <button
                                             onClick={() => onEdit(internship)}
-                                            className="p-1.5 border border-slate-200 hover:border-slate-350 hover:bg-slate-50 rounded-lg text-slate-600 hover:text-slate-900 shadow-sm transition-all cursor-pointer"
+                                            className="p-1.5 border border-slate-200 hover:border-slate-400 hover:bg-slate-50 rounded-lg text-slate-600 hover:text-slate-900 shadow-sm transition-all cursor-pointer"
                                             title="Edit Internship"
                                         >
                                             <Edit2 size={14} />

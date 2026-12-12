@@ -60,7 +60,7 @@ function MonthlyApplicationsChart({ data }) {
 
     return (
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm h-[320px]">
-            <h3 className="text-xs font-bold text-slate-900 mb-3 uppercase tracking-wider">
+            <h3 className="text-base font-semibold text-slate-900 mb-3 tracking-tight">
                 Monthly Submissions Trend
             </h3>
             <div className="h-[230px]">
@@ -86,12 +86,12 @@ function MonthlyApplicationsChart({ data }) {
                                 backgroundColor: "#ffffff",
                                 borderRadius: "8px",
                                 border: "1px solid #E2E8F0",
-                                fontSize: "11px",
+                                fontSize: "12px",
                                 fontWeight: "600",
                                 color: "#0F172A"
                             }}
                         />
-                        <Bar
+                        <Bar isAnimationActive={false}
                             dataKey="applications"
                             fill="#2563EB"
                             radius={[4, 4, 0, 0]}

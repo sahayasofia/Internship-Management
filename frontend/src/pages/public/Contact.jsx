@@ -72,7 +72,7 @@ function Contact() {
             <section className="bg-white border-b border-slate-200">
                 <div className="max-w-7xl mx-auto px-6 py-12 md:py-14">
 
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-2xs font-bold uppercase tracking-wider">
                         Contact Support
                     </span>
 

@@ -16,7 +16,7 @@ function AdminWelcomeBanner() {
 
             <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-blue-50 text-[10px] font-bold uppercase tracking-wider text-blue-700 border border-blue-100">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-blue-50 text-2xs font-bold uppercase tracking-wider text-blue-700 border border-blue-100">
                         <ShieldAlert size={11} />
                         <span>Security Level Active</span>
                     </span>

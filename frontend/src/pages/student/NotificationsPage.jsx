@@ -325,7 +325,7 @@ function NotificationsPage() {
                         {/* Group: Today */}
                         {groups.today.length > 0 && (
                             <div className="space-y-3">
-                                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-1">
+                                <h2 className="text-base font-semibold tracking-tight text-slate-900 px-1">
                                     Today
                                 </h2>
                                 <div className="space-y-2.5">
@@ -346,7 +346,7 @@ function NotificationsPage() {
                         {/* Group: Yesterday */}
                         {groups.yesterday.length > 0 && (
                             <div className="space-y-3">
-                                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-1">
+                                <h2 className="text-base font-semibold tracking-tight text-slate-900 px-1">
                                     Yesterday
                                 </h2>
                                 <div className="space-y-2.5">
@@ -367,7 +367,7 @@ function NotificationsPage() {
                         {/* Group: Earlier */}
                         {groups.earlier.length > 0 && (
                             <div className="space-y-3">
-                                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-1">
+                                <h2 className="text-base font-semibold tracking-tight text-slate-900 px-1">
                                     Earlier
                                 </h2>
                                 <div className="space-y-2.5">
@@ -410,7 +410,7 @@ function NotificationCard({ notification, getIcon, getTime, onRead, onDelete }) 
                     <h3 className={`text-xs leading-snug ${notification.isRead ? "font-semibold text-slate-800" : "font-bold text-slate-900"}`}>
                         {notification.title}
                     </h3>
-                    <span className="text-[10px] font-medium text-slate-400 shrink-0">
+                    <span className="text-2xs font-medium text-slate-400 shrink-0">
                         {getTime(notification.createdAt)}
                     </span>
                 </div>

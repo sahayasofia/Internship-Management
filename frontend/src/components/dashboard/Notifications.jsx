@@ -29,13 +29,13 @@ function Notifications() {
                         <Bell size={15} className="text-blue-600" />
                         <span>Notifications Alert</span>
                     </h2>
-                    <p className="text-[10px] text-slate-500 mt-0.5">
+                    <p className="text-2xs text-slate-500 mt-0.5">
                         Stay updated on application cycles
                     </p>
                 </div>
                 <button
                     onClick={() => navigate("/notifications")}
-                    className="text-[11px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
                 >
                     <span>View All</span>
                     <ArrowRight size={11} />
@@ -49,17 +49,17 @@ function Notifications() {
                         onClick={() => navigate("/notifications")}
                         className="flex items-start gap-2.5 p-2.5 border border-slate-100 bg-slate-50/20 rounded-lg hover:bg-slate-50 hover:border-slate-200 transition-all duration-150 cursor-pointer"
                     >
-                        <div className="bg-white p-1 rounded-md border border-slate-150 text-slate-700 shadow-sm shrink-0">
+                        <div className="bg-white p-1 rounded-md border border-slate-100 text-slate-700 shadow-sm shrink-0">
                             <MailOpen size={12} className="text-slate-500" />
                         </div>
                         <div className="min-w-0">
                             <h3 className="font-bold text-xs text-slate-900 leading-tight">
                                 {item.title}
                             </h3>
-                            <p className="text-[10px] text-slate-500 mt-0.5 leading-normal">
+                            <p className="text-2xs text-slate-500 mt-0.5 leading-normal">
                                 {item.description}
                             </p>
-                            <span className="text-[9px] text-slate-400 font-semibold mt-1 block">
+                            <span className="text-3xs text-slate-400 font-semibold mt-1 block">
                                 {item.time}
                             </span>
                         </div>

@@ -31,7 +31,7 @@ function LatestInternships() {
                     <h2 className="text-sm font-bold text-slate-900">
                         Latest Openings
                     </h2>
-                    <p className="text-[10px] text-slate-500 mt-0.5">
+                    <p className="text-2xs text-slate-500 mt-0.5">
                         Recently added internship listings
                     </p>
                 </div>
@@ -58,11 +58,11 @@ function LatestInternships() {
                                 <h3 className="font-bold text-xs text-slate-900 group-hover:text-blue-600 transition-colors truncate">
                                     {job.title}
                                 </h3>
-                                <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-500 min-w-0">
+                                <div className="flex items-center gap-1.5 mt-0.5 text-2xs text-slate-500 min-w-0">
                                     <span className="font-semibold text-slate-700 truncate">{job.companyName}</span>
                                     <span className="flex-shrink-0">•</span>
                                     <span className="flex items-center gap-0.5 min-w-0 truncate">
-                                        <MapPin size={10} className="text-slate-450 flex-shrink-0" />
+                                        <MapPin size={10} className="text-slate-500 flex-shrink-0" />
                                         <span className="truncate">{job.location}</span>
                                     </span>
                                 </div>
@@ -70,7 +70,7 @@ function LatestInternships() {
 
                             <button
                                 onClick={() => navigate(`/dashboard/internships/${job.id}`)}
-                                className="flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-650 hover:text-slate-900 shadow-sm transition-all cursor-pointer flex-shrink-0"
+                                className="flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 shadow-sm transition-all cursor-pointer flex-shrink-0"
                             >
                                 <ArrowRight size={12} />
                             </button>

@@ -29,31 +29,31 @@ function RecentApplications() {
         switch (status) {
             case "PENDING":
                 return (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-50 border border-amber-100 text-amber-700">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-amber-50 border border-amber-100 text-amber-700">
                         Pending
                     </span>
                 );
             case "SHORTLISTED":
                 return (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-50 border border-indigo-100 text-indigo-700">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-indigo-50 border border-indigo-100 text-indigo-700">
                         Shortlisted
                     </span>
                 );
             case "ACCEPTED":
                 return (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-750 font-semibold">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700 font-semibold">
                         Accepted
                     </span>
                 );
             case "REJECTED":
                 return (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-500">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-500">
                         Rejected
                     </span>
                 );
             default:
                 return (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-50 border border-slate-150 text-slate-500">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-slate-50 border border-slate-100 text-slate-500">
                         {status}
                     </span>
                 );
@@ -67,7 +67,7 @@ function RecentApplications() {
                     <h2 className="text-sm font-bold text-slate-900">
                         My Applications
                     </h2>
-                    <p className="text-[10px] text-slate-500 mt-0.5">
+                    <p className="text-2xs text-slate-500 mt-0.5">
                         Track progress of your submitted resumes
                     </p>
                 </div>
@@ -84,7 +84,7 @@ function RecentApplications() {
                     <p className="text-xs text-slate-400">You haven't applied to any internships yet.</p>
                     <button
                         onClick={() => navigate("/internships")}
-                        className="btn-secondary mt-3.5 py-1 px-2.5 text-[10px]"
+                        className="btn-secondary mt-3.5 py-1 px-2.5 text-2xs"
                     >
                         Browse Positions
                     </button>
@@ -93,7 +93,7 @@ function RecentApplications() {
                 <div className="overflow-x-auto">
                     <table className="min-w-full table-fixed divide-y divide-slate-200 text-left">
                         <thead>
-                            <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            <tr className="text-2xs font-bold uppercase tracking-wider text-slate-400">
                                 <th className="pb-2 w-[40%]">Position</th>
                                 <th className="pb-2 w-[25%]">Company</th>
                                 <th className="pb-2 text-center w-[18%]">Status</th>
@@ -124,7 +124,7 @@ function RecentApplications() {
                         <div className="mt-2.5 pt-2.5 border-t border-slate-100 text-center">
                             <button
                                 onClick={() => navigate("/applications")}
-                                className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 text-2xs font-bold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
                             >
                                 <span>See all applications ({applications.length})</span>
                                 <ExternalLink size={12} />

@@ -11,31 +11,31 @@ function StatusBadge({ status }) {
     switch (status) {
         case "PENDING":
             return (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-50 border border-amber-100 text-amber-700">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-amber-50 border border-amber-100 text-amber-700">
                     Pending
                 </span>
             );
         case "SHORTLISTED":
             return (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-50 border border-indigo-100 text-indigo-700">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-indigo-50 border border-indigo-100 text-indigo-700">
                     Shortlisted
                 </span>
             );
         case "ACCEPTED":
             return (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
                     Accepted
                 </span>
             );
         case "REJECTED":
             return (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-500">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-slate-100 border border-slate-200 text-slate-500">
                     Rejected
                 </span>
             );
         default:
             return (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-50 border border-slate-150 text-slate-500">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-slate-50 border border-slate-100 text-slate-500">
                     {status}
                 </span>
             );
@@ -152,17 +152,17 @@ function ManageApplications() {
                                                             <p className="leading-tight">{application.student.fullName}</p>
                                                             <a
                                                                 href={`/admin/students/${application.student.id}`}
-                                                                className="text-[9px] text-slate-400 hover:text-blue-600 font-semibold"
+                                                                className="text-3xs text-slate-400 hover:text-blue-600 font-semibold"
                                                             >
                                                                 View profile
                                                             </a>
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td className="px-4 py-2.5 text-slate-650 pr-2">
+                                                <td className="px-4 py-2.5 text-slate-600 pr-2">
                                                     <div className="text-left">
                                                         <p className="font-semibold text-slate-900 leading-tight">{application.internship.title}</p>
-                                                        <p className="text-[10px] text-slate-400 mt-0.5">{application.internship.companyName}</p>
+                                                        <p className="text-2xs text-slate-400 mt-0.5">{application.internship.companyName}</p>
                                                     </div>
                                                 </td>
                                                 <td className="px-4 py-2.5 text-center">
@@ -182,7 +182,7 @@ function ManageApplications() {
                                                             {application.status === "PENDING" && (
                                                                 <button
                                                                     onClick={() => changeStatus(application.id, "SHORTLISTED")}
-                                                                    className="btn-secondary py-1 px-2 text-[10px] font-bold"
+                                                                    className="btn-secondary py-1 px-2 text-2xs font-bold"
                                                                     title="Shortlist Candidate"
                                                                 >
                                                                     <Award size={12} />
@@ -198,14 +198,14 @@ function ManageApplications() {
                                                             </button>
                                                             <button
                                                                 onClick={() => changeStatus(application.id, "REJECTED")}
-                                                                className="btn-secondary p-1.5 text-slate-400 hover:text-red-650 hover:bg-red-50"
+                                                                className="btn-secondary p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50"
                                                                 title="Reject Application"
                                                             >
                                                                 <X size={12} />
                                                             </button>
                                                         </div>
                                                     ) : (
-                                                        <span className="text-[10px] text-slate-400 italic font-semibold">Completed</span>
+                                                        <span className="text-2xs text-slate-400 italic font-semibold">Completed</span>
                                                     )}
                                                 </td>
                                             </tr>

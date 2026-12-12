@@ -414,29 +414,11 @@ const userId = isLoggedIn
                     </button>
                 </div>
 
-                {/* Application Status Banner (if already applied) */}
-                {application && (
-                    <div className={`p-4 border rounded-xl flex items-center justify-between gap-3 text-xs md:text-sm ${getStatusBadgeStyle(application.status)}`}>
-                        <div className="flex items-center gap-2 min-w-0">
-                            <span className="h-2 w-2 rounded-full bg-current shrink-0"></span>
-                            <span className="truncate">
-                                You applied for this position on{" "}
-                                <span className="font-bold">
-                                    {application.appliedAt ? application.appliedAt.substring(0, 10) : "Just now"}
-                                </span>
-                            </span>
-                        </div>
-                        <div className="font-extrabold uppercase tracking-wider text-[10px] bg-white border border-current px-2.5 py-0.5 rounded-full shrink-0">
-                            Status: {application.status}
-                        </div>
-                    </div>
-                )}
-
                 {/* INTERNSHIP HEADER */}
                 <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                         <div className="space-y-1.5">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-green-50 border border-green-100 text-green-700">
                                 {internship.status || "OPEN"}
                             </span>
 
@@ -460,7 +442,7 @@ const userId = isLoggedIn
                                 className={`inline-flex items-center justify-center p-2.5 rounded-lg border shadow-sm transition-all duration-150 cursor-pointer h-10 w-10 ${
                                     saved
                                         ? "bg-rose-50 border-rose-200 text-rose-600 cursor-not-allowed"
-                                        : "bg-white border-slate-200 text-slate-650 hover:text-slate-900 hover:bg-slate-50"
+                                        : "bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                                 }`}
                             >
                                 <Bookmark size={16} className={saved ? "fill-rose-600 text-rose-600" : ""} />
@@ -482,7 +464,7 @@ const userId = isLoggedIn
                 {/* Internship Summary Quick Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Location & Mode
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -492,7 +474,7 @@ const userId = isLoggedIn
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Stipend
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -502,7 +484,7 @@ const userId = isLoggedIn
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Duration
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -512,7 +494,7 @@ const userId = isLoggedIn
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 block">
                             Application Deadline
                         </span>
                         <div className="flex items-center gap-1.5 mt-1 font-bold text-xs text-slate-900">
@@ -532,7 +514,7 @@ const userId = isLoggedIn
                                 <h2 className="text-sm font-extrabold text-slate-900 tracking-tight border-b border-slate-100 pb-2.5">
                                     Role Description
                                 </h2>
-                                <div className="mt-3 text-xs text-slate-655 leading-relaxed whitespace-pre-wrap">
+                                <div className="mt-3 text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
                                     {internship.description || "No full description provided."}
                                 </div>
                             </div>
@@ -543,7 +525,7 @@ const userId = isLoggedIn
                                     Qualifications & Required Skills
                                 </h2>
                                 <div className="mt-3">
-                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2">
+                                    <p className="text-2xs text-slate-400 font-bold uppercase tracking-wider mb-2">
                                         REQUIRED SKILLS CHIPS
                                     </p>
                                     <div className="flex flex-wrap gap-2">
@@ -589,7 +571,7 @@ const userId = isLoggedIn
                                 </div>
 
                                 <div className="border-t border-slate-100 pt-3">
-                                    <div className="flex justify-between text-[11px] font-bold text-slate-800 mb-1">
+                                    <div className="flex justify-between text-xs font-bold text-slate-800 mb-1">
                                         <span>Skills Match Rating</span>
                                         <span className="text-blue-600">{match.matchPercentage}%</span>
                                     </div>
@@ -601,7 +583,7 @@ const userId = isLoggedIn
                                         />
                                     </div>
 
-                                    <p className="text-[10px] text-slate-500 mt-2 font-medium">
+                                    <p className="text-2xs text-slate-500 mt-2 font-medium">
                                         Matched {match.matchedSkillCount} of {match.totalRequiredSkills} required skills from your profile.
                                     </p>
                                 </div>

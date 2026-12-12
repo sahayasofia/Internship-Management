@@ -48,7 +48,7 @@ function MyApplications() {
             case "REJECTED":
                 return "bg-slate-100 border-slate-200 text-slate-500";
             default:
-                return "bg-slate-50 border-slate-150 text-slate-500";
+                return "bg-slate-50 border-slate-100 text-slate-500";
         }
     };
 
@@ -83,11 +83,11 @@ function MyApplications() {
                             className={`pb-2 px-1 text-xs font-semibold relative cursor-pointer transition-all duration-150
                                 ${activeTab === tab.status
                                     ? "text-blue-600 border-b-2 border-blue-600 font-bold"
-                                    : "text-slate-400 hover:text-slate-750"
+                                    : "text-slate-400 hover:text-slate-700"
                                 }`}
                         >
                             <span>{tab.label}</span>
-                            <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-[9px] bg-slate-100 border border-slate-200 text-slate-650 font-bold">
+                            <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-3xs bg-slate-100 border border-slate-200 text-slate-600 font-bold">
                                 {tab.count}
                             </span>
                         </button>
@@ -136,7 +136,7 @@ function MyApplications() {
                                                 </div>
                                             </td>
                                             <td className="px-4 py-2.5 text-center">
-                                                <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${getStatusStyle(application.status)}`}>
+                                                <span className={`inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider border ${getStatusStyle(application.status)}`}>
                                                     {application.status}
                                                 </span>
                                             </td>

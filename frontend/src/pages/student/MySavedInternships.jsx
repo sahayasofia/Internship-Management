@@ -101,11 +101,11 @@ async function confirmRemoveInternship() {
                         {savedInternships.map((saved) => (
                             <div
                                 key={saved.id}
-                                className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-350 hover:shadow-sm transition-all duration-150 flex flex-col justify-between group"
+                                className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-400 hover:shadow-sm transition-all duration-150 flex flex-col justify-between group"
                             >
                                 <div>
                                     <div className="flex items-center justify-between">
-                                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-50 border border-slate-200 text-slate-500">
+                                        <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-slate-50 border border-slate-200 text-slate-500">
                                             {saved.internship.status || "OPEN"}
                                         </span>
                                         <button
@@ -120,18 +120,18 @@ async function confirmRemoveInternship() {
                                     <h3 className="text-xs font-bold text-slate-900 mt-3 leading-snug">
                                         {saved.internship.title}
                                     </h3>
-                                    <p className="text-[10px] font-semibold text-slate-500 mt-0.5">
+                                    <p className="text-2xs font-semibold text-slate-500 mt-0.5">
                                         {saved.internship.companyName}
                                     </p>
 
-                                    <div className="mt-3.5 space-y-1.5 text-xs text-slate-650 border-t border-slate-100 pt-3">
+                                    <div className="mt-3.5 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
                                         <div className="flex items-center gap-1.5">
                                             <MapPin size={13} className="text-slate-400" />
-                                            <span className="truncate text-[11px]">{saved.internship.location}</span>
+                                            <span className="truncate text-xs">{saved.internship.location}</span>
                                         </div>
                                         <div className="flex items-center gap-1.5 font-semibold text-slate-700">
                                             <IndianRupee size={13} className="text-slate-400" />
-                                            <span className="text-[11px]">₹ {saved.internship.stipend ? saved.internship.stipend.toLocaleString() : "0"}/month</span>
+                                            <span className="text-xs">₹ {saved.internship.stipend ? saved.internship.stipend.toLocaleString() : "0"}/month</span>
                                         </div>
                                     </div>
                                 </div>

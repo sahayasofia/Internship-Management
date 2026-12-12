@@ -69,7 +69,7 @@ function ManageStudents() {
                     </div>
                 ) : filteredStudents.length === 0 ? (
                     <div className="py-12 text-center border border-dashed border-slate-200 bg-white rounded-xl shadow-sm">
-                        <div className="text-slate-350 mb-2.5 flex justify-center">
+                        <div className="text-slate-400 mb-2.5 flex justify-center">
                             <Users size={36} />
                         </div>
                         <h3 className="text-sm font-bold text-slate-900">No students registered</h3>
@@ -101,7 +101,7 @@ function ManageStudents() {
                                                     <span>{student.fullName}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-2.5 text-slate-650 pr-2">
+                                            <td className="px-4 py-2.5 text-slate-600 pr-2">
                                                 <div className="flex items-center gap-1.5">
                                                     <GraduationCap size={13} className="text-slate-400 shrink-0" />
                                                     <span className="truncate max-w-[150px]">{student.college || "Not set"}</span>
@@ -111,7 +111,7 @@ function ManageStudents() {
                                                 {student.degree || "Not set"}
                                             </td>
                                             <td className="px-4 py-2.5 text-center">
-                                                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 border border-slate-200 text-slate-650">
+                                                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-2xs font-bold bg-slate-100 border border-slate-200 text-slate-600">
                                                     <ClipboardList size={11} className="text-slate-400" />
                                                     <span>{student.applicationCount || 0}</span>
                                                 </span>

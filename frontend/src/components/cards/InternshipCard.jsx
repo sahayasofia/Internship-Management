@@ -34,15 +34,15 @@ function InternshipCard({ internship }) {
     };
 
     return (
-        <div className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-350 hover:shadow-md transition-all duration-200 flex flex-col justify-between h-full group">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-400 hover:shadow-md transition-all duration-200 flex flex-col justify-between h-full group">
             <div>
                 {/* Header Badge Row */}
                 <div className="flex items-center justify-between gap-2">
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${getStatusStyle(internship.status)}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider border ${getStatusStyle(internship.status)}`}>
                         {internship.status || "OPEN"}
                     </span>
                     {matchScore !== null && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-blue-50 border border-blue-100 text-blue-700 px-2 py-0.5 rounded-full flex-shrink-0">
+                        <span className="inline-flex items-center gap-1 text-2xs font-bold bg-blue-50 border border-blue-100 text-blue-700 px-2 py-0.5 rounded-full flex-shrink-0">
                             <Sparkles size={10} />
                             {matchScore}% Match
                         </span>
@@ -74,7 +74,7 @@ function InternshipCard({ internship }) {
                     </div>
 
                     {/* 5. Duration / Work Mode */}
-                    <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
+                    <div className="flex items-center gap-1.5 text-slate-500 text-xs">
                         <Calendar size={13} className="text-slate-400 shrink-0" />
                         <span className="truncate">{internship.duration || internship.category || "3 Months"}</span>
                     </div>
@@ -86,13 +86,13 @@ function InternshipCard({ internship }) {
                         {internship.skillsRequired.split(",").slice(0, 3).map((skill, idx) => (
                             <span
                                 key={idx}
-                                className="inline-flex items-center h-5 text-[10px] font-semibold bg-slate-50 border border-slate-200 text-slate-600 px-2 rounded-md"
+                                className="inline-flex items-center h-5 text-2xs font-semibold bg-slate-50 border border-slate-200 text-slate-600 px-2 rounded-md"
                             >
                                 {skill.trim()}
                             </span>
                         ))}
                         {internship.skillsRequired.split(",").length > 3 && (
-                            <span className="inline-flex items-center h-5 text-[10px] font-semibold bg-slate-50 border border-slate-200 text-slate-400 px-2 rounded-md">
+                            <span className="inline-flex items-center h-5 text-2xs font-semibold bg-slate-50 border border-slate-200 text-slate-400 px-2 rounded-md">
                                 +{internship.skillsRequired.split(",").length - 3} more
                             </span>
                         )}
