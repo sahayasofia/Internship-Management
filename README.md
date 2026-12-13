@@ -6,6 +6,21 @@ It is built with **React (Vite)** on the frontend, **Spring Boot** on the backen
 
 ---
 
+## 🌐 Live Demo
+
+| | Link |
+|---|---|
+| 🎓 **Website** | **https://internshipmanagement-delta.vercel.app** |
+| 👤 Student sign-up | https://internshipmanagement-delta.vercel.app/register |
+| 👨‍💼 Admin login | https://internshipmanagement-delta.vercel.app/admin/login |
+| ⚙️ Backend API (health check) | https://internship-management-x748.onrender.com/api/health |
+
+Hosted on **Vercel** (frontend), **Render** (Spring Boot API, Docker) and **Aiven** (MySQL), with resumes on **Cloudinary**.
+
+> The backend runs on Render's free plan, which sleeps after about 15 minutes without visitors. The first visit after that can take up to a minute or two while it wakes up; the site shows *"Waking up the server…"* and continues automatically.
+
+---
+
 ## 📸 Screenshots
 
 | Landing page | Student dashboard |
@@ -265,8 +280,18 @@ Register → Log in → Complete profile → Upload resume → Browse internship
 
 ## ☁ Deployment
 
-The system is ready to run in the cloud: **Vercel** (frontend), **Render** (backend, Docker), a managed **MySQL** database and **Cloudinary**.
-Deployment files: [`render.yaml`](render.yaml), [`backend/Dockerfile`](backend/Dockerfile), [`frontend/vercel.json`](frontend/vercel.json) and [`database/cloud-import.sql`](database/cloud-import.sql).
+The system is deployed in the cloud:
+
+| Part | Platform | Live |
+|---|---|---|
+| Frontend | Vercel | https://internshipmanagement-delta.vercel.app |
+| Backend API | Render (Docker) | https://internship-management-x748.onrender.com |
+| Database | Aiven for MySQL | – |
+| Resume files | Cloudinary | – |
+
+Pushing to `main` redeploys the frontend and backend automatically.
+
+Deployment files: [`vercel.json`](vercel.json), [`render.yaml`](render.yaml), [`backend/Dockerfile`](backend/Dockerfile), [`database/sample-internships.sql`](database/sample-internships.sql) (sample internships, safe to import) and [`database/cloud-import.sql`](database/cloud-import.sql) (full dump; replaces all data).
 
 👉 Follow the step-by-step guide in **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 
