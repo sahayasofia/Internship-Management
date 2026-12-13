@@ -5,7 +5,11 @@ import com.shriya.backend.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Map;
 import com.shriya.backend.dto.LoginRequest;
 import com.shriya.backend.dto.AuthResponse;
 
@@ -23,8 +27,15 @@ public class AuthController {
 
     @PostMapping("/login")
 public AuthResponse login(@RequestBody LoginRequest request) {
-    System.out.println("LOGIN API HIT");
     return authService.login(request);
 }
+
+    // Return the status (401 wrong login, 409 email taken) with a readable message
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> handleStatus(ResponseStatusException ex) {
+        return ResponseEntity
+                .status(ex.getStatusCode())
+                .body(Map.of("message", ex.getReason() == null ? "Request failed" : ex.getReason()));
+    }
 
 }

@@ -38,7 +38,13 @@ function Register() {
             navigate("/login");
         } catch (error) {
             console.error(error);
-            setErrorMsg("Registration failed. Email might already be in use.");
+            if (error.response?.status === 409) {
+                setErrorMsg("This email is already registered. Please sign in instead.");
+            } else if (!error.response) {
+                setErrorMsg("Cannot reach the server. Please try again in a moment.");
+            } else {
+                setErrorMsg("Registration failed. Please check your details and try again.");
+            }
         } finally {
             setLoading(false);
         }
