@@ -1,10 +1,15 @@
 import axios from "axios";
 
-// Set VITE_API_URL to your backend, e.g. https://your-backend.onrender.com/api
-// (in Vercel: Project → Settings → Environment Variables).
-// Without it, the local development backend is used.
+// Backend API address.
+// - VITE_API_URL, if set (e.g. in Vercel → Settings → Environment Variables), always wins.
+// - Production builds otherwise use the deployed Render backend.
+// - Local development (npm run dev) otherwise uses the local backend.
+const PRODUCTION_API_URL = "https://internship-management-x748.onrender.com/api";
+const LOCAL_API_URL = "http://localhost:8081/api";
+
 export const API_BASE_URL =
-    import.meta.env.VITE_API_URL || "http://localhost:8081/api";
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.PROD ? PRODUCTION_API_URL : LOCAL_API_URL);
 
 const api = axios.create({
     baseURL: API_BASE_URL,
